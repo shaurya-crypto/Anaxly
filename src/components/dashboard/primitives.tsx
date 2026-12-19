@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
+import { SCHOLASTIC_TONES, type ScholasticToneKey } from '@/lib/scholasticTones'
 
 type DashCardTone = 'surface' | 'soft' | 'primary'
 type DashCardSize = 'sm' | 'md' | 'lg'
@@ -42,26 +43,37 @@ interface StatTileProps extends React.HTMLAttributes<HTMLDivElement> {
   unit?: string
   hint?: React.ReactNode
   icon?: React.ReactNode
+  tone?: ScholasticToneKey
 }
 
 /** Single metric: label, value with optional unit, and a one-line hint. */
-export function StatTile({ label, value, unit, hint, icon, className, ...props }: StatTileProps) {
+export function StatTile({ label, value, unit, hint, icon, tone, className, ...props }: StatTileProps) {
+  const toneStyle = tone ? SCHOLASTIC_TONES[tone] : null
   return (
     <DashCard
-      tone="soft"
+      tone={tone ? 'surface' : 'soft'}
       size="sm"
       className={cn(
-        'flex flex-col gap-2 transition-[border-color,background-color] duration-150 hover:border-border-strong/80 hover:bg-canvas-soft',
+        'flex flex-col gap-2 transition-[border-color,background-color] duration-150 hover:border-border-strong/80',
+        toneStyle ? `${toneStyle.cardBorder} ${toneStyle.topRule}` : 'hover:bg-canvas-soft',
         className
       )}
       {...props}
     >
       <div className="flex items-center justify-between gap-2 text-xs font-medium tracking-wide text-ink-muted">
         <span>{label}</span>
-        {icon}
+        {icon && toneStyle ? (
+          <span className={cn('inline-flex h-6 w-6 items-center justify-center rounded-md border', toneStyle.iconBox)}>
+            {icon}
+          </span>
+        ) : (
+          icon
+        )}
       </div>
       <div className="flex items-baseline gap-1.5">
-        <span className="text-3xl font-semibold tracking-tight tabular-nums leading-none text-ink-primary">{value}</span>
+        <span className={cn('text-3xl font-semibold tracking-tight tabular-nums leading-none', toneStyle ? toneStyle.ink : 'text-ink-primary')}>
+          {value}
+        </span>
         {unit && <span className="text-sm font-medium text-ink-muted">{unit}</span>}
       </div>
       {hint && <p className="text-xs leading-relaxed text-ink-secondary">{hint}</p>}

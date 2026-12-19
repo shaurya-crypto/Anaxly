@@ -14,6 +14,7 @@ import {
 import {
   isMainCourseLaunched,
   hasUnlimitedCurriculumAccess,
+  isCurriculumExplicitlyUnlocked,
   getCurriculumCourseMode,
   evaluateCrashDayUnlock,
   evaluateModuleClassAccess,
@@ -91,6 +92,7 @@ export default function ClassRedirectPage() {
           mainPlan: entData?.mainPlan || null,
           unlockAllCrashDays: Boolean(entData?.unlockAllCrashDays || entData?.unlimitedAccess || profileUnlimited),
           unlimitedAccess: Boolean(entData?.unlimitedAccess || profileUnlimited),
+          unlockedCurriculumIds: Array.isArray(entData?.unlockedCurriculumIds) ? entData.unlockedCurriculumIds : [],
           testUnlockAll: false,
         }
 
@@ -107,7 +109,11 @@ export default function ClassRedirectPage() {
         const scopedCurrs = streamCurrs.length > 0 ? streamCurrs : currs
         const allowedCurrs = mainLaunched
           ? scopedCurrs
-          : scopedCurrs.filter((c: any) => getCurriculumCourseMode(c) === 'crash_course')
+          : scopedCurrs.filter(
+              (c: any) =>
+                getCurriculumCourseMode(c) === 'crash_course' ||
+                isCurriculumExplicitlyUnlocked(entitlement, c?.id)
+            )
         const currById = new Map<string, any>(allowedCurrs.map((c: any) => [c.id, c]))
         const targetCurrIds = allowedCurrs.map((c: any) => c.id).filter(Boolean)
 
@@ -134,6 +140,7 @@ export default function ClassRedirectPage() {
             const c = currById.get(m.curriculum_id)
             return {
               moduleId: m.id,
+              curriculumId: c?.id,
               title: m.title,
               category: c?.category || '',
               subject: `${c?.category || ''} ${c?.title || ''}`.trim(),
@@ -142,6 +149,10 @@ export default function ClassRedirectPage() {
               completed: completedSet.has(m.id),
             }
           })
+        const moduleCurrMap = new Map<string, string>()
+        for (const cand of candidates) {
+          if (cand.moduleId && cand.curriculumId) moduleCurrMap.set(cand.moduleId, cand.curriculumId)
+        }
 
         const todayIso = todayIST()
         const focusDate = defaultCrashCourseSelectedDate(todayIso)
@@ -162,7 +173,10 @@ export default function ClassRedirectPage() {
           !requestedSubject ||
           `${t.subject || ''} ${t.title || ''}`.toLowerCase().includes(requestedSubject)
 
-        const isTaskUnlocked = (t: { date: string }) => {
+        const isTaskUnlocked = (t: { date: string; moduleId?: string | null }) => {
+          if (t.moduleId && isCurriculumExplicitlyUnlocked(entitlement, moduleCurrMap.get(t.moduleId))) {
+            return true
+          }
           const dayMeta = crashDays.find((d) => d.date === t.date)
           return evaluateCrashDayUnlock({
             dayNumber: dayMeta?.dayNumber ?? 1,

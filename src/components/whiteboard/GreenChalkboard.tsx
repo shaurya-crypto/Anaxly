@@ -14,7 +14,7 @@ import {
 import { evaluateMathExpression } from '@/lib/mathEvaluator'
 import { isLegitimateGraphTopic, isValidGraphPayload } from '@/lib/graphGating'
 import { BOARD_FONT_FAMILY, getTitleBottomY, getRightDockedBounds, computeImagePlacement } from './boardLayout'
-import { ChalkDustParticleSystem, ChalkSoundEngine } from './chalkEffects'
+import { ChalkDustParticleSystem } from './chalkEffects'
 import { renderMermaidToSvg, isMermaidSyntax } from '@/lib/mermaidRenderer'
 import { cdnAssetUrl } from '@/lib/cdnUrl'
 
@@ -325,9 +325,8 @@ const EXCALIDRAW_INITIAL_DATA = {
     currentItemRoughness: 0,
     zenModeEnabled: false,
     viewModeEnabled: true,
-    gridModeEnabled: true,
-    gridSize: 20,
-    zoom: { value: 0.7 as any },
+    gridModeEnabled: false,
+    zoom: { value: 0.9 as any },
   },
 }
 
@@ -488,14 +487,19 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const executedTextHistoryRef = useRef<Set<string>>(new Set())
     const persistTimeoutRef = useRef<NodeJS.Timeout | null>(null)
     const containerRef = useRef<HTMLDivElement>(null)
-    // Narrow screens: smaller board zoom and fewer text columns so lines fit the board width
-    const [boardZoom, setBoardZoom] = useState(0.7)
-    // Usable text width inside the standard 740px callout boxes (16px padding each side), scaled for narrow screens
-    const boardZoomRef = useRef(0.78)
+    // Narrow screens: smaller board zoom and responsive canvas wrapping across actual viewport width
+    const [boardZoom, setBoardZoom] = useState(0.9)
+    const boardZoomRef = useRef(0.9)
     const wrapFactorRef = useRef(1)
     const containerCanvasWidthRef = useRef(1280)
     const getAvailableContentWidthPx = (atY?: number, fullWidth = false, leftX = 60): number => {
-      const boardRightEdge = Math.max(960, Math.min(1680, containerCanvasWidthRef.current))
+      const appState = excalidrawAPIRef.current?.getAppState?.()
+      const liveClientW = containerRef.current?.clientWidth
+      const liveZoom = appState?.zoom?.value || boardZoomRef.current || 0.9
+      const measuredCanvasW = liveClientW
+        ? Math.max(480, Math.floor(liveClientW / liveZoom) - 40)
+        : containerCanvasWidthRef.current
+      const boardRightEdge = Math.max(480, Math.min(2000, Math.max(containerCanvasWidthRef.current, measuredCanvasW)))
       if (!fullWidth) {
         const rightBounds = getRightDockedBounds(boardElementsRef.current || [])
         const targetY = typeof atY === 'number' ? atY : getDynamicNextY(12)
@@ -503,7 +507,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           return Math.max(360, rightBounds.x - leftX - 24)
         }
       }
-      return Math.max(460, boardRightEdge - leftX - 24)
+      return Math.max(340, boardRightEdge - leftX - 44)
     }
     const cols = (n: number, atY?: number) => {
       const availW = getAvailableContentWidthPx(atY, false, 60)
@@ -516,7 +520,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       return Math.max(n, Math.floor(availW / 10.5))
     }
     const boxInnerW = (fullWidth = false) => {
-      return Math.max(400, getAvailableContentWidthPx(undefined, fullWidth, 60) - 36)
+      return Math.max(320, getAvailableContentWidthPx(undefined, fullWidth, 60) - 40)
     }
     useEffect(() => {
       const el = containerRef.current
@@ -524,9 +528,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       const update = () => {
         const w = el.clientWidth
         if (!w) return
-        const zoom = w < 480 ? 0.68 : w < 760 ? 0.78 : w < 1100 ? 0.84 : 0.88
-        // Compute actual visible canvas width inside the pane so text uses all open space cleanly
-        const visibleCanvasW = Math.max(640, Math.floor(w / zoom) - 48)
+        const zoom = w < 480 ? 0.65 : w < 760 ? 0.76 : w < 1100 ? 0.86 : 0.92
+        // Compute actual visible canvas width inside the pane so text wraps cleanly to the current screen size
+        const visibleCanvasW = Math.max(480, Math.floor(w / zoom) - 40)
         const factor = Math.min(1, Math.max(0.35, (visibleCanvasW - 60) / 860))
         containerCanvasWidthRef.current = visibleCanvasW
         boardZoomRef.current = zoom
@@ -638,7 +642,6 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const typingAnimationResolveRef = useRef<(() => void) | null>(null)
     const writeQueueTokenRef = useRef(0)
     const pendingQueueDepthRef = useRef(0)
-    const chalkSoundRef = useRef<ChalkSoundEngine | null>(null)
     const chalkDustSystemRef = useRef<ChalkDustParticleSystem | null>(null)
     const chalkDustCanvasRef = useRef<HTMLCanvasElement | null>(null)
     const pendingStaggerCancelsRef = useRef<Set<() => void>>(new Set())
@@ -648,7 +651,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       return {
         scrollX: appState?.scrollX || 0,
         scrollY: appState?.scrollY || 0,
-        zoom: appState?.zoom?.value || boardZoomRef.current || 0.7,
+        zoom: appState?.zoom?.value || boardZoomRef.current || 0.9,
       }
     }, [])
 
@@ -661,14 +664,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     }, [currentPageIndex, pages, onPagesStateChange])
 
     useEffect(() => {
-      chalkSoundRef.current = new ChalkSoundEngine()
       chalkDustSystemRef.current = new ChalkDustParticleSystem()
       if (chalkDustCanvasRef.current) {
         chalkDustSystemRef.current.attach(chalkDustCanvasRef.current, getBoardTransform)
       }
       return () => {
-        chalkSoundRef.current?.dispose()
-        chalkSoundRef.current = null
         chalkDustSystemRef.current?.clear()
         chalkDustSystemRef.current = null
       }
@@ -682,7 +682,6 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         } catch {}
       })
       pendingStaggerCancelsRef.current.clear()
-      chalkSoundRef.current?.stopStroke(true)
       chalkDustSystemRef.current?.clear()
       if (typingClearTimerRef.current) {
         clearTimeout(typingClearTimerRef.current)
@@ -772,7 +771,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       } catch {}
     }
 
-    /** Animates a slow, ultra-smooth chalk-writing pass (and optional enclosing chalk box) with dust particles and slate audio. */
+    /** Animates a fast, crisp word-by-word chalk reveal (with optional box perimeter trace and subtle chalk dust; zero audio). */
     const playTypingEffect = async (
       actionLabel: string,
       lines: string[],
@@ -792,22 +791,32 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         if (fonts?.load) {
           await Promise.race([
             fonts.load(`${fontSize}px Excalifont`),
-            new Promise((resolve) => setTimeout(resolve, 150)),
+            new Promise((resolve) => setTimeout(resolve, 120)),
           ])
         }
       } catch {}
       if (typingAnimationFrameRef.current !== null) window.cancelAnimationFrame(typingAnimationFrameRef.current)
-      chalkSoundRef.current?.stopStroke(true)
       // A newer write replaces the previous overlay; always release its queue wait.
       typingAnimationResolveRef.current?.()
       typingAnimationResolveRef.current = null
-      const estimatedBottom = (boxRect ? boxRect.y + boxRect.height : canvasY + lines.length * Math.round(fontSize * 1.38)) + 32
+      const estimatedBottom = (boxRect ? boxRect.y + boxRect.height : canvasY + lines.length * Math.round(fontSize * 1.42)) + 32
       ensureBoardYVisible(estimatedBottom)
       const text = lines.join('\n')
       const totalChars = text.length
-      const speedFactor = pendingQueueDepthRef.current > 2 ? 0.72 : 1
-      const baseTextMs = Math.min(4400, Math.max(720, totalChars * 36))
-      const boxMs = boxRect ? 560 : 0
+
+      // Precompute word-end offsets so writing steps word-by-word briskly
+      const wordEnds: number[] = []
+      const wordRegex = /\S+\s*/g
+      let wm: RegExpExecArray | null
+      while ((wm = wordRegex.exec(text)) !== null) {
+        wordEnds.push(wm.index + wm[0].length)
+      }
+      if (wordEnds.length === 0) wordEnds.push(totalChars)
+
+      const totalWords = wordEnds.length
+      const speedFactor = pendingQueueDepthRef.current > 1 ? 0.65 : 1
+      const baseTextMs = Math.min(1150, Math.max(160, totalWords * 38))
+      const boxMs = boxRect ? 210 : 0
       const durationMs = Math.round((baseTextMs + boxMs) * speedFactor)
       const boxSplitRatio = boxRect ? boxMs / (baseTextMs + boxMs) : 0
       const id = `chalk-write-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
@@ -832,12 +841,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       if (chalkDustCanvasRef.current && chalkDustSystemRef.current) {
         chalkDustSystemRef.current.attach(chalkDustCanvasRef.current, getBoardTransform)
       }
-      chalkSoundRef.current?.startStroke()
 
       return new Promise<void>((resolve) => {
         typingAnimationResolveRef.current = resolve
         const startedAt = performance.now()
-        let prevChars = 0
+        let prevWordIdx = -1
         let lastBoxDustProgress = -0.1
         const tick = (now: number) => {
           const linear = Math.min(1, (now - startedAt) / durationMs)
@@ -853,7 +861,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             }
           }
 
-          if (boxRect && boxProgress < 1 && boxProgress - lastBoxDustProgress >= 0.055 && chalkDustSystemRef.current) {
+          if (boxRect && boxProgress < 1 && boxProgress - lastBoxDustProgress >= 0.09 && chalkDustSystemRef.current) {
             lastBoxDustProgress = boxProgress
             const tf = getBoardTransform()
             const perim = 2 * (boxRect.width + boxRect.height)
@@ -873,52 +881,44 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               px = boxRect.x
               py = boxRect.y + boxRect.height - (dist - 2 * boxRect.width - boxRect.height)
             }
-            chalkSoundRef.current?.stepCharacter('=', 0.75)
             chalkDustSystemRef.current.spawnAt((px + tf.scrollX) * tf.zoom, (py + tf.scrollY) * tf.zoom, boxRect.strokeColor, 2)
           }
 
-          // Smooth cosine ease so chalk starts fluidly, glides smoothly, and settles cleanly
-          const eased = textLinear < 1 ? 0.5 - 0.5 * Math.cos(Math.PI * textLinear) : 1
-          const charCursor = Math.min(totalChars, totalChars * eased)
-          const visibleChars = Math.min(totalChars, Math.ceil(charCursor))
+          // Smooth word-by-word reveal
+          const wordIdx =
+            textLinear <= 0
+              ? 0
+              : Math.min(totalWords, Math.max(1, Math.ceil(textLinear * totalWords)))
+          const visibleChars = wordIdx === 0 ? 0 : Math.min(totalChars, wordEnds[wordIdx - 1])
 
-          if (visibleChars > prevChars) {
-            const newlyWrittenIdx = Math.min(totalChars - 1, visibleChars - 1)
-            const currentCh = text[newlyWrittenIdx] || ''
-            const speedNorm = Math.sin(Math.PI * Math.max(0.05, Math.min(0.95, textLinear)))
-            chalkSoundRef.current?.stepCharacter(currentCh, speedNorm)
-
-            // Spawn falling chalk dust flecks right at the active nib tip
-            if (currentCh && chalkDustSystemRef.current) {
-              let rem = visibleChars
-              let lineIdx = 0
-              let colChars = 0
-              for (let i = 0; i < lines.length; i++) {
-                const len = lines[i].length
-                if (rem <= len || i === lines.length - 1) {
-                  lineIdx = i
-                  colChars = Math.max(0, Math.min(len, rem))
-                  break
-                }
-                rem -= len + 1
+          if (wordIdx > prevWordIdx && visibleChars > 0 && chalkDustSystemRef.current) {
+            let rem = visibleChars
+            let lineIdx = 0
+            let colChars = 0
+            for (let i = 0; i < lines.length; i++) {
+              const len = lines[i].length
+              if (rem <= len || i === lines.length - 1) {
+                lineIdx = i
+                colChars = Math.max(0, Math.min(len, rem))
+                break
               }
-              const tf = getBoardTransform()
-              const slice = (lines[lineIdx] || '').slice(0, colChars)
-              const pxWidth = measureBoardText(slice, fontSize)
-              const nibX = (canvasX + textOffsetX + pxWidth + tf.scrollX) * tf.zoom
-              const nibY = (canvasY + lineIdx * Math.round(fontSize * 1.38) + fontSize * 0.72 + tf.scrollY) * tf.zoom
-              chalkDustSystemRef.current.spawnAt(nibX, nibY, color, /\s/.test(currentCh) ? 1 : 3)
+              rem -= len + 1
             }
-            prevChars = visibleChars
+            const tf = getBoardTransform()
+            const slice = (lines[lineIdx] || '').slice(0, colChars)
+            const pxWidth = measureBoardText(slice, fontSize)
+            const nibX = (canvasX + textOffsetX + pxWidth + tf.scrollX) * tf.zoom
+            const nibY = (canvasY + lineIdx * Math.round(fontSize * 1.42) + fontSize * 0.72 + tf.scrollY) * tf.zoom
+            chalkDustSystemRef.current.spawnAt(nibX, nibY, color, 2)
+            prevWordIdx = wordIdx
           }
 
           setActiveTyping((current) =>
-            current?.id === id ? { ...current, visibleChars, charCursor, boxProgress } : current
+            current?.id === id ? { ...current, visibleChars, charCursor: visibleChars, boxProgress } : current
           )
           if (linear < 1) {
             typingAnimationFrameRef.current = window.requestAnimationFrame(tick)
           } else {
-            chalkSoundRef.current?.stopStroke()
             typingAnimationFrameRef.current = null
             typingAnimationResolveRef.current = null
             resolve()
@@ -1046,17 +1046,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const isInitializedRef = useRef(false)
     const prevModuleIdRef = useRef(moduleId)
 
-    // Calculate dynamic Y coordinate below existing elements to prevent collision/overlap.
-    // Set clearRightDocked=true for full-width cards/graphs/diagrams so they clear any right-docked image.
-    const getDynamicNextY = (margin = 20, clearRightDocked = false): number => {
+    // Calculate dynamic Y coordinate below existing elements to prevent overlapping.
+    const getDynamicNextY = (margin = 18, clearRightDocked = false): number => {
       const currentEls = getCurrentElements()
       const noteEls = currentEls.filter((el: any) => {
-        if (el.id?.startsWith('header_') || el.customData?.isRough === true || typeof el.y !== 'number') {
+        if (!el || el.isDeleted || el.id?.startsWith('header_') || el.customData?.isRough === true || typeof el.y !== 'number') {
           return false
         }
-        const isRightVisual = el.customData?.isRightDocked === true || (el.type === 'image' && el.x >= 440)
-        if (isRightVisual) return clearRightDocked
-        return el.x === undefined || el.x < 470 || clearRightDocked
+        if (el.customData?.isRightDocked === true && !clearRightDocked) {
+          return false
+        }
+        return true
       })
       if (noteEls.length === 0) {
         return Math.max(nextYRef.current, 40)
@@ -1067,8 +1067,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           if (!h || h <= 0) {
             if (el.type === 'text' && el.text) {
               const lineCount = (el.text.split('\n') || []).length
-              const fontSize = el.fontSize || 16
-              h = lineCount * Math.round(fontSize * 1.35) + 8
+              const fontSize = el.fontSize || 24
+              h = lineCount * Math.round(fontSize * 1.44) + 8
             } else if (el.type === 'rectangle') {
               h = 60
             } else {
@@ -1076,10 +1076,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             }
           }
           return el.y + h
-        }),
-        nextYRef.current
+        })
       )
-      return Math.max(maxY + margin, nextYRef.current)
+      return Math.max(maxY + margin, nextYRef.current, 40)
     }
 
     /**
@@ -1624,11 +1623,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     useEffect(() => {
       if (!excalidrawAPI) return
       try {
-        excalidrawAPI.updateScene({ appState: { zoom: { value: boardZoom }, gridModeEnabled: true } })
+        excalidrawAPI.updateScene({ appState: { zoom: { value: boardZoom }, gridModeEnabled: false } })
       } catch { }
     }, [boardZoom, excalidrawAPI])
 
-    // Helper to lock zoom to exactly 70% (0.7) and prevent zooming out/in
+    // Helper to lock zoom and prevent zooming out/in
     const enforceLockedZoom = useCallback((api: any) => {
       if (!api) return
       try {
@@ -1639,7 +1638,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               api.updateScene({
                 appState: {
                   zoom: { value: boardZoomRef.current },
-                  gridModeEnabled: true,
+                  gridModeEnabled: false,
                 },
               })
             } catch (err) { }
@@ -1701,7 +1700,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             currentItemStrokeColor: INK_PRIMARY,
             currentItemFontFamily: BOARD_FONT_FAMILY,
             currentItemRoughness: 0,
-            gridModeEnabled: true,
+            gridModeEnabled: false,
             zoom: { value: boardZoomRef.current },
             scrollX: 0,
             scrollY: 0,
@@ -1808,7 +1807,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             currentItemStrokeColor: INK_PRIMARY,
             currentItemFontFamily: BOARD_FONT_FAMILY,
             currentItemRoughness: 0,
-            gridModeEnabled: true,
+            gridModeEnabled: false,
             zoom: { value: boardZoomRef.current },
             scrollX: 0,
             scrollY: 0,
@@ -2021,7 +2020,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 currentItemStrokeColor: INK_PRIMARY,
                 currentItemFontFamily: BOARD_FONT_FAMILY,
                 currentItemRoughness: 0,
-                gridModeEnabled: true,
+                gridModeEnabled: false,
                 zoom: { value: boardZoomRef.current },
                 scrollX: 0,
                 scrollY: 0,
@@ -2062,7 +2061,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               currentItemStrokeColor: INK_PRIMARY,
               currentItemFontFamily: BOARD_FONT_FAMILY,
               currentItemRoughness: 0,
-              gridModeEnabled: true,
+              gridModeEnabled: false,
               zoom: { value: boardZoomRef.current },
               scrollX: 0,
               scrollY: 0,
@@ -2184,17 +2183,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         const startX = 60
         const startY = getDynamicNextY(16)
-        const titleMaxWidth = Math.max(460, Math.min(1380, containerCanvasWidthRef.current - 120))
+        const titleMaxWidth = Math.max(360, getAvailableContentWidthPx(startY, true, startX))
         const titleFontSize = 32
         const titleLines = wrapTextToWidth(clean, titleFontSize, titleMaxWidth, 3)
         const titleText = titleLines.join('\n') || clean
-        const titleHeight = Math.max(44, titleLines.length * 42)
-        const underlineY = startY + titleHeight + 6
+        const titleHeight = Math.max(44, titleLines.length * 44)
+        const underlineY = startY + titleHeight + 8
         const underlineWidth = Math.min(
           titleMaxWidth,
           Math.max(120, Math.ceil(Math.max(...(titleLines.length ? titleLines : [titleText]).map((l) => measureBoardText(l, titleFontSize)))))
         )
-        nextYRef.current = Math.max(nextYRef.current, underlineY + 26)
+        nextYRef.current = Math.max(nextYRef.current, underlineY + 24)
         const titleColor = resolveChalkColor(color, INK_PRIMARY)
         const underlineColor = color ? titleColor : INK_BOTANICAL
 
@@ -2259,13 +2258,14 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       await ensureConceptTitleOnCurrentPage()
 
       const startX = 60
-      const startY = getDynamicNextY(12)
+      const startY = getDynamicNextY(16)
       const noteFontSize = 25
       const availW = getAvailableContentWidthPx(startY, false, startX + 22)
       const lines = wrapTextToWidth(clean, noteFontSize, availW)
       if (!lines || lines.length === 0) return { status: 'ignored_empty' }
-      const lineHeight = 35
+      const lineHeight = 37
       const totalH = Math.max(42, lines.length * lineHeight)
+      nextYRef.current = Math.max(nextYRef.current, startY + totalH + 16)
 
       await checkAutoPageOverflow(totalH + 16)
       try {
@@ -2334,10 +2334,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
 
       const startX = 60
-      const startY = getDynamicNextY(14)
+      const startY = getDynamicNextY(16)
       const stepFontSize = 25
       const availW = getAvailableContentWidthPx(startY, false, startX)
-      const dynamicCols = Math.max(36, Math.floor(availW / (stepFontSize * 0.48)))
+      const dynamicCols = Math.max(32, Math.floor(availW / (stepFontSize * 0.48)))
 
       // Split multi-step strings at semicolons, pipes, or step delimiters cleanly
       const rawLines = formatChalkboardSteps(clean, dynamicCols)
@@ -2362,8 +2362,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         lines.push(...wrapTextToWidth(rl, stepFontSize, availW - 24))
       }
 
-      const lineHeight = 35
+      const lineHeight = 37
       const totalH = Math.max(42, lines.length * lineHeight)
+      nextYRef.current = Math.max(nextYRef.current, startY + totalH + 18)
 
       await checkAutoPageOverflow(totalH + 20)
       try {
@@ -2437,9 +2438,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
 
       const boxFontSize = 25
-      const boxWidth = Math.min(960, Math.max(460, getAvailableContentWidthPx(undefined, true, 60)))
-      const lines = wrapTextToWidth(clean, boxFontSize, boxWidth - 36)
-      const lineHeight = 35
+      const maxAvailBoxW = Math.max(360, getAvailableContentWidthPx(undefined, true, 60))
+      const lines = wrapTextToWidth(clean, boxFontSize, maxAvailBoxW - 44)
+      const longestLineW = lines.length > 0 ? Math.max(...lines.map((l) => measureBoardText(l, boxFontSize))) : 280
+      const boxWidth = Math.min(maxAvailBoxW, Math.max(320, Math.ceil(longestLineW) + 48))
+      const lineHeight = 37
       const textHeight = Math.max(1, lines.length) * lineHeight
       const boxHeight = Math.max(72, 16 + textHeight + 16)
 
@@ -2522,13 +2525,15 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       if (shouldSkipDuplicate('draw_question', clean, 15000, '__any_scope__')) return { status: 'skipped_duplicate' }
       advanceProblemScope()
       const qFontSize = 25
-      const qBoxWidth = Math.min(960, Math.max(460, getAvailableContentWidthPx(undefined, true, 60)))
-      const lines = wrapTextToWidth(clean, qFontSize, qBoxWidth - 36)
-      const lineHeight = 35
-      const paddingTop = 40
+      const maxQBoxW = Math.max(360, getAvailableContentWidthPx(undefined, true, 60))
+      const lines = wrapTextToWidth(clean, qFontSize, maxQBoxW - 44)
+      const longestQLineW = lines.length > 0 ? Math.max(...lines.map((l) => measureBoardText(l, qFontSize))) : 320
+      const qBoxWidth = Math.min(maxQBoxW, Math.max(360, Math.ceil(longestQLineW) + 48))
+      const lineHeight = 37
+      const paddingTop = 42
       const textHeight = Math.max(1, lines.length) * lineHeight
       const paddingBottom = 22
-      const qHeight = Math.max(94, paddingTop + textHeight + paddingBottom)
+      const qHeight = Math.max(96, paddingTop + textHeight + paddingBottom)
 
       await checkAutoPageOverflow(qHeight + 20)
       try {
@@ -2638,10 +2643,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       lastDrawnStudentAnswerRef.current = { text: clean, time: Date.now() }
 
       const ansFontSize = 20
-      const ansBoxWidth = Math.min(960, Math.max(460, getAvailableContentWidthPx(undefined, true, 60)))
-      const lines = wrapTextToWidth(`"${clean}"`, ansFontSize, ansBoxWidth - 36)
-      const lineHeight = 28
-      const paddingTop = 34
+      const maxAnsBoxW = Math.max(360, getAvailableContentWidthPx(undefined, true, 60))
+      const lines = wrapTextToWidth(`"${clean}"`, ansFontSize, maxAnsBoxW - 44)
+      const longestAnsW = lines.length > 0 ? Math.max(...lines.map((l) => measureBoardText(l, ansFontSize))) : 280
+      const ansBoxWidth = Math.min(maxAnsBoxW, Math.max(360, Math.ceil(longestAnsW) + 48))
+      const lineHeight = 29
+      const paddingTop = 36
       const textHeight = Math.max(1, lines.length) * lineHeight
       const paddingBottom = 18
       const boxHeight = Math.max(76, paddingTop + textHeight + paddingBottom)
@@ -2710,10 +2717,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         /^(correct|spot on|perfect|exactly|well done|excellent|right|yes)\b/i.test(clean) ||
         /\b(correct|spot on|perfect|well done)\b/i.test(clean)
       const vFontSize = 20
-      const vBoxWidth = Math.min(960, Math.max(460, getAvailableContentWidthPx(undefined, true, 60)))
-      const lines = wrapTextToWidth(clean, vFontSize, vBoxWidth - 36)
-      const lineHeight = 28
-      const paddingTop = 34
+      const maxVBoxW = Math.max(360, getAvailableContentWidthPx(undefined, true, 60))
+      const lines = wrapTextToWidth(clean, vFontSize, maxVBoxW - 44)
+      const longestVW = lines.length > 0 ? Math.max(...lines.map((l) => measureBoardText(l, vFontSize))) : 300
+      const vBoxWidth = Math.min(maxVBoxW, Math.max(360, Math.ceil(longestVW) + 48))
+      const lineHeight = 29
+      const paddingTop = 36
       const textHeight = Math.max(1, lines.length) * lineHeight
       const paddingBottom = 18
       const boxHeight = Math.max(76, paddingTop + textHeight + paddingBottom)
@@ -2800,16 +2809,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         aText = cleanChalkboardTypography(parts.slice(1).join(' | ').replace(/^answer:\s*/i, ''))
       }
 
-      const exBoxWidth = Math.min(960, Math.max(460, getAvailableContentWidthPx(undefined, true, 60)))
-      const qLines = wrapTextToWidth(qText, 21, exBoxWidth - 40)
-      const qLineHeight = 29
+      const maxExBoxW = Math.max(360, getAvailableContentWidthPx(undefined, true, 60))
+      const qLines = wrapTextToWidth(qText, 21, maxExBoxW - 48)
+      const qLineHeight = 30
       const qTextHeight = qLines.length * qLineHeight
       let aLines: string[] = []
       let aTextHeight = 0
       if (aText) {
-        aLines = wrapTextToWidth(aText, 20, exBoxWidth - 40)
-        aTextHeight = aLines.length * 28
+        aLines = wrapTextToWidth(aText, 20, maxExBoxW - 48)
+        aTextHeight = aLines.length * 29
       }
+      const exBoxWidth = maxExBoxW
 
       const cardHeight = 36 + qTextHeight + (aText ? 14 + 30 + aTextHeight : 0) + 24
       await checkAutoPageOverflow(cardHeight + 20)
@@ -4302,7 +4312,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       try {
         const { convertToExcalidrawElements } = await getExcalidrawModule()
         const startX = 60
-        const totalTableWidth = Math.min(940, Math.max(520, getAvailableContentWidthPx(undefined, true, 60)))
+        const totalTableWidth = Math.max(420, getAvailableContentWidthPx(undefined, true, 60))
 
         // 1. Robust multiformat row parser: handles '||', '\n', and markdown table syntax
         const rawLines = tableStr.includes('||')
@@ -4465,7 +4475,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
     }
 
-    // Live AI Chalk Highlighter: Highlight Word / Sentence on Whiteboard
+    // Live AI Chalk Highlighter: Highlight + Underline Single Word / Phrase on Whiteboard
     const highlightText = async (text: string, color?: string): Promise<boolean> => {
       if (!excalidrawAPI) return false
       const raw = typeof text === 'string' ? text : (text as any)?.text || ''
@@ -4481,7 +4491,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           const elRaw = String(el.text || '')
           const elLower = elRaw.toLowerCase()
           if (elLower.includes(searchTarget)) return true
-          if (searchNorm.length >= 3) {
+          if (searchNorm.length >= 2) {
             const elNorm = normalizeDedupeText(elRaw)
             return elNorm.includes(searchNorm)
           }
@@ -4491,57 +4501,113 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const { convertToExcalidrawElements } = await getExcalidrawModule()
         const hlColorKey = (color || 'amber').trim().toLowerCase()
         const highlighterPalette: Record<string, { stroke: string; bg: string }> = {
-          amber: { stroke: '#D97706', bg: '#FEF3C7' },
-          yellow: { stroke: '#CA8A04', bg: '#FEF9C3' },
+          amber: { stroke: '#B45309', bg: '#FEF3C7' },
+          yellow: { stroke: '#A16207', bg: '#FEF9C3' },
           cyan: { stroke: '#0891B2', bg: '#CFFAFE' },
-          botanical: { stroke: '#16A34A', bg: '#DCFCE7' },
-          coral: { stroke: '#E11D48', bg: '#FFE4E6' },
+          botanical: { stroke: '#166534', bg: '#DCFCE7' },
+          coral: { stroke: '#B91C1C', bg: '#FEE2E2' },
+          blue: { stroke: '#1D4ED8', bg: '#DBEAFE' },
+          purple: { stroke: '#6D28D9', bg: '#EDE9FE' },
         }
         const markerPalette = highlighterPalette[hlColorKey]
-        const markerColor = markerPalette?.stroke || resolveChalkColor(color, '#D97706')
-        const markerBg = markerPalette?.bg || (markerColor.startsWith('#') && markerColor.length === 7 ? `${markerColor}38` : '#FEF3C7')
+        const markerColor = markerPalette?.stroke || resolveChalkColor(color, '#B45309')
+        const markerBg = markerPalette?.bg || (markerColor.startsWith('#') && markerColor.length === 7 ? `${markerColor}28` : '#FEF3C7')
 
         if (matchingTextElements.length > 0) {
           const highlightGroupId = `hl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
           const matchedIds = new Set(matchingTextElements.slice(0, 3).map((m: any) => m.id))
+          const existingMarks = new Set(
+            elements
+              .filter((el: any) => el.customData?.isHighlightUnderline && el.customData?.targetText)
+              .map((el: any) => `${el.customData.ownerTextId || ''}:${String(el.customData.targetText).toLowerCase()}`)
+          )
           const updated: any[] = []
+          let focusedY: number | null = null
 
           for (const el of elements) {
-            if (matchedIds.has(el.id)) {
-              const padX = 8
-              const padY = 4
-              const width = Math.min((el.width || 220) + padX * 2, 820)
-              const height = (el.height || 26) + padY * 2
-              const hlSkeleton = convertToExcalidrawElements([
-                {
-                  type: 'rectangle',
-                  x: el.x - padX,
-                  y: el.y - padY,
-                  width,
-                  height,
-                  strokeColor: markerColor,
-                  backgroundColor: markerBg,
-                  fillStyle: 'solid',
-                  strokeWidth: 2,
-                  strokeStyle: 'solid',
-                  roughness: 0,
-                  opacity: 85,
-                  roundness: { type: 3 },
-                  customData: { isHighlight: true, highlightGroupId, targetText: clean },
-                },
-              ])
-              // Place highlight rectangle directly BEFORE text element so chalk ink stays crisp on top
-              updated.push(...hlSkeleton)
+            if (!matchedIds.has(el.id)) {
+              updated.push(el)
+              continue
             }
-            updated.push(el)
+
+            const markKey = `${el.id}:${searchTarget}`
+            if (existingMarks.has(markKey)) {
+              updated.push(el)
+              continue
+            }
+
+            const elLines = String(el.text || '').split('\n')
+            const fs = Number(el.fontSize || 25)
+            const lineH = Math.round(fs * 1.38)
+            let wordRect: { x: number; y: number; w: number; h: number } | null = null
+
+            for (let li = 0; li < elLines.length; li++) {
+              const lineStr = elLines[li]
+              const matchIdx = lineStr.toLowerCase().indexOf(searchTarget)
+              if (matchIdx !== -1) {
+                const before = lineStr.slice(0, matchIdx)
+                const matchedSlice = lineStr.slice(matchIdx, matchIdx + searchTarget.length)
+                const prefixW = before ? measureBoardText(before, fs) : 0
+                const matchW = Math.max(18, measureBoardText(matchedSlice, fs))
+                wordRect = {
+                  x: el.x + prefixW,
+                  y: el.y + li * lineH,
+                  w: matchW,
+                  h: Math.max(fs + 6, Math.round(fs * 1.24)),
+                }
+                break
+              }
+            }
+
+            const padX = wordRect ? 5 : 8
+            const padY = wordRect ? 3 : 4
+            const boxX = (wordRect ? wordRect.x : el.x) - padX
+            const boxY = (wordRect ? wordRect.y : el.y) - padY
+            const boxW = Math.min((wordRect ? wordRect.w : el.width || 220) + padX * 2, 920)
+            const boxH = (wordRect ? wordRect.h : el.height || fs + 8) + padY * 2
+
+            const hlSwatch = convertToExcalidrawElements([
+              {
+                type: 'rectangle',
+                x: boxX,
+                y: boxY,
+                width: boxW,
+                height: boxH,
+                strokeColor: 'transparent',
+                backgroundColor: markerBg,
+                fillStyle: 'solid',
+                strokeWidth: 0,
+                roughness: 0,
+                opacity: 68,
+                roundness: { type: 2 },
+                customData: { isHighlight: true, highlightGroupId, targetText: clean, ownerTextId: el.id },
+              },
+            ])
+            const underlineStroke = convertToExcalidrawElements([
+              {
+                type: 'line',
+                x: boxX + 2,
+                y: boxY + boxH - 2,
+                points: [[0, 0], [Math.max(16, boxW - 4), 0]],
+                strokeColor: markerColor,
+                strokeWidth: 3,
+                roughness: 1,
+                opacity: 96,
+                customData: { isHighlight: true, isHighlightUnderline: true, targetText: clean, ownerTextId: el.id },
+              },
+            ])
+
+            // Place soft highlight wash behind text, text cleanly in middle, and chalk underline crisp below the word
+            updated.push(...hlSwatch, el, ...underlineStroke)
+            if (focusedY === null) focusedY = boxY + boxH + 40
           }
 
           updateCurrentPageElements(updated, nextYRef.current)
-          if (matchingTextElements[0] && typeof matchingTextElements[0].y === 'number') {
-            ensureBoardYVisible(matchingTextElements[0].y + (matchingTextElements[0].height || 30) + 40)
+          if (typeof focusedY === 'number') {
+            ensureBoardYVisible(focusedY)
           }
 
-          // Auto-clear transient glowing highlighter after 4.5s on the originating page without disrupting active typing
+          // Fade out only the temporary highlight wash after 4.5s while keeping the crisp chalk underline permanently
           const originPageIdx = currentPageIndexRef.current
           setTimeout(() => {
             try {
@@ -4564,42 +4630,42 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           }, 4500)
           return true
         } else {
-          // If the term is not yet on the board, draw a clean key term focus badge (deduplicated, zero raw asterisks)
+          // If the term is not yet on the board, draw a clean key term focus badge (deduplicated)
           if (shouldSkipDuplicate('highlight_focus', clean)) return true
           await checkAutoPageOverflow(46)
           const startX = 60
-          const startY = getDynamicNextY(12)
-          const badgeText = `• Focus: ${clean}`
-          const badgeW = Math.min(Math.max(Math.ceil(measureBoardText(badgeText, 16)) + 32, 200), 760)
+          const startY = getDynamicNextY(14)
+          const badgeText = `• Key Term: ${clean}`
+          const badgeW = Math.min(Math.max(Math.ceil(measureBoardText(badgeText, 18)) + 36, 200), Math.max(340, getAvailableContentWidthPx(startY, false, startX)))
           const badgeElements = convertToExcalidrawElements([
             {
               type: 'rectangle',
               x: startX,
               y: startY,
               width: badgeW,
-              height: 36,
+              height: 40,
               strokeColor: markerColor,
-              backgroundColor: markerColor === INK_AMBER ? '#FEF3C7' : `${markerColor}22`,
+              backgroundColor: markerBg,
               fillStyle: 'solid',
               strokeWidth: 1.5,
               roughness: 0,
-              opacity: 92,
+              opacity: 94,
               roundness: { type: 3 },
               customData: { isHighlight: true, isFocusBadge: true },
             },
             {
               type: 'text',
               x: startX + 14,
-              y: startY + 7,
+              y: startY + 8,
               text: badgeText,
-              fontSize: 16,
+              fontSize: 18,
               fontFamily: BOARD_FONT_FAMILY,
-              strokeColor: markerColor === INK_AMBER ? '#92400E' : markerColor,
+              strokeColor: markerColor,
               customData: { isHighlight: true, isFocusBadge: true },
             },
           ])
           const updated = [...elements, ...badgeElements]
-          updateCurrentPageElements(updated, startY + 46)
+          updateCurrentPageElements(updated, startY + 52)
           return true
         }
       } catch (err) {
@@ -4661,7 +4727,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             currentItemStrokeColor: INK_PRIMARY,
             currentItemFontFamily: BOARD_FONT_FAMILY,
             currentItemRoughness: 0,
-            gridModeEnabled: true,
+            gridModeEnabled: false,
             zoom: { value: boardZoomRef.current },
             scrollX: 0,
             scrollY: 0,
@@ -5236,13 +5302,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           })
         }
 
-        // 6. Boxed Final Answer with SI Units
+        // 6. Boxed Final Answer with SI Units (always wrapped inside the box so text never overflows)
         const rawAns = solution.answer ? cleanChalkboardTypography(solution.answer.trim()) : ''
         const cleanUnit = solution.unit ? cleanChalkboardTypography(solution.unit.trim()) : ''
         const ansBody = rawAns.replace(/^•?\s*(?:Answer|Final Answer|Ans|Boxed Answer)\s*[:\.\-]\s*/i, '').trim()
         const hasUnit = cleanUnit && (ansBody.endsWith(cleanUnit) || ansBody.includes(cleanUnit))
         const ansText = `Answer: ${ansBody}${cleanUnit && !hasUnit ? ' ' + cleanUnit : ''}`
-        const boxWidth = Math.max(300, Math.min(Math.ceil(measureBoardText(ansText, ansFontSize)) + 48, numAvailW))
+        const ansLines = wrapTextToWidth(ansText, ansFontSize, Math.max(240, numAvailW - 48))
+        const longestAnsLineW = ansLines.length > 0 ? Math.max(...ansLines.map((l) => measureBoardText(l, ansFontSize))) : 260
+        const boxWidth = Math.min(numAvailW, Math.max(280, Math.ceil(longestAnsLineW) + 48))
+        const ansLineH = 37
+        const ansBoxHeight = Math.max(64, 15 + Math.max(1, ansLines.length) * ansLineH + 15)
 
         // Dynamic height calculation for page overflow check
         const headerH = exHeader ? 30 : 0
@@ -5251,7 +5321,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const formulaH = formulaLines.length > 0 ? formulaLines.length * headLineH + sectionGap : 0
         const subH = subLines.length > 0 ? subLines.length * bodyLineH + sectionGap : 0
         const calcH = calcLines.length > 0 ? calcLines.length * bodyLineH + sectionGap : 0
-        const ansH = 66
+        const ansH = ansBoxHeight + 12
         const totalEstimatedH = headerH + problemH + givenH + formulaH + subH + calcH + ansH + 24
 
         await checkAutoPageOverflow(totalEstimatedH)
@@ -5259,6 +5329,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const startY = numStartY
         let curY = startY
         let flushImmediately = false
+        nextYRef.current = Math.max(nextYRef.current, startY + totalEstimatedH)
 
         const waitOrFlush = async (ms: number): Promise<boolean> => {
           if (flushImmediately) return currentPageIndexRef.current === startPageIdx
@@ -5321,9 +5392,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 2. Render Given (staggered to pace with speech, flushes immediately if interrupted on active page)
+        // 2. Render Given
         if (givenLines.length > 0) {
-          if (!(await waitOrFlush(650))) return { status: 'aborted_page_change' }
+          if (!(await waitOrFlush(110))) return { status: 'aborted_page_change' }
           const nextY = curY + givenLines.length * bodyLineH + sectionGap
           await playTypingEffect('Given', givenLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
@@ -5344,9 +5415,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 3. Render Formula (staggered to pace with speech, flushes immediately if interrupted on active page)
+        // 3. Render Formula
         if (formulaLines.length > 0) {
-          if (!(await waitOrFlush(750))) return { status: 'aborted_page_change' }
+          if (!(await waitOrFlush(110))) return { status: 'aborted_page_change' }
           const nextY = curY + formulaLines.length * headLineH + sectionGap
           await playTypingEffect('Formula', formulaLines, INK_BOTANICAL, startX + 10, curY, formulaFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
@@ -5367,9 +5438,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 4. Render Substitution (staggered to pace with speech, flushes immediately if interrupted on active page)
+        // 4. Render Substitution
         if (subLines.length > 0) {
-          if (!(await waitOrFlush(850))) return { status: 'aborted_page_change' }
+          if (!(await waitOrFlush(110))) return { status: 'aborted_page_change' }
           const nextY = curY + subLines.length * bodyLineH + sectionGap
           await playTypingEffect('Substitution', subLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
@@ -5390,9 +5461,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 5. Render Calculation (staggered to pace with speech, flushes immediately if interrupted on active page)
+        // 5. Render Calculation
         if (calcLines.length > 0) {
-          if (!(await waitOrFlush(900))) return { status: 'aborted_page_change' }
+          if (!(await waitOrFlush(110))) return { status: 'aborted_page_change' }
           const nextY = curY + calcLines.length * bodyLineH + sectionGap
           await playTypingEffect('Calculation', calcLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
@@ -5413,10 +5484,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 6. Render Boxed Answer (staggered to pace with speech, flushes immediately if interrupted on active page)
-        if (!(await waitOrFlush(800))) return { status: 'aborted_page_change' }
-        const finalNextY = curY + 76 + 18
-        await playTypingEffect('Answer', [ansText], INK_PRIMARY, startX + 22, curY + 15, ansFontSize, 'none', undefined, 0, flushImmediately)
+        // 6. Render Boxed Answer
+        if (!(await waitOrFlush(120))) return { status: 'aborted_page_change' }
+        const finalNextY = curY + ansBoxHeight + 18
+        const joinedAns = ansLines.join('\n') || ansText
+        await playTypingEffect('Answer', ansLines.length > 0 ? ansLines : [ansText], INK_PRIMARY, startX + 22, curY + 15, ansFontSize, 'none', undefined, 0, flushImmediately)
         commitSection(
           [
             {
@@ -5424,7 +5496,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               x: startX + 10,
               y: curY,
               width: boxWidth,
-              height: 64,
+              height: ansBoxHeight,
               strokeColor: INK_CORAL,
               backgroundColor: INK_CORAL_SOFT,
               fillStyle: 'solid',
@@ -5436,9 +5508,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               type: 'text',
               x: startX + 22,
               y: curY + 15,
-              text: ansText,
+              text: joinedAns,
               fontSize: ansFontSize,
-              fontFamily: getBoardFontFamily(ansText),
+              fontFamily: getBoardFontFamily(joinedAns),
               strokeColor: INK_PRIMARY,
               customData: { isRough: false },
             },
@@ -5460,18 +5532,40 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
     }
 
+    const normDiagramKey = (s?: string) =>
+      String(s || '')
+        .replace(/α/g, 'alpha')
+        .replace(/β/g, 'beta')
+        .replace(/γ/g, 'gamma')
+        .replace(/δ/gi, 'delta')
+        .replace(/θ/gi, 'theta')
+        .replace(/\ba-particle/gi, 'alphaparticle')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '')
+
+    const areDiagramTitlesCompatible = (a: string, b: string) => {
+      if (!a || !b) return false
+      if (a === b || a.includes(b) || b.includes(a)) return true
+      const wordsA = a.match(/[a-z0-9]{3,}/g) || []
+      const wordsB = b.match(/[a-z0-9]{3,}/g) || []
+      if (wordsA.length === 0 || wordsB.length === 0) return false
+      const setB = new Set(wordsB)
+      const shared = wordsA.filter((w) => setB.has(w)).length
+      return shared >= Math.min(2, wordsA.length, wordsB.length)
+    }
+
     // Draw Chalkboard Skeleton Loading Box while SVG diagram is generating
     const drawDiagramSkeleton = async (title: string) => {
       if (!excalidrawAPI) return
       const cleanTitle = (title || '').trim() || 'Visualizing Illustration'
-      const normTitle = cleanTitle.toLowerCase().replace(/[^a-z0-9]/g, '')
+      const normTitle = normDiagramKey(cleanTitle)
 
       // Robust check for both skeleton and final diagram elements
       const current = getCurrentElements()
       const alreadyHasDiagram = current.some(
         (el: any) =>
-          (el.customData?.isDiagramSkeleton || el.customData?.isSvgDiagram) &&
-          (el.customData?.normTitle === normTitle)
+          (el.customData?.isDiagramSkeleton || el.customData?.isSvgDiagram || el.customData?.isSvgCard) &&
+          areDiagramTitlesCompatible(el.customData?.normTitle || '', normTitle)
       )
       if (alreadyHasDiagram) return
 
@@ -5480,9 +5574,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const { convertToExcalidrawElements } = await getExcalidrawModule()
         const startX = 60
         const startY = getDynamicNextY(20, true)
-        const cardWidth = 532
+        const cardWidth = Math.min(540, Math.max(320, getAvailableContentWidthPx(startY, true, startX)))
         const cardHeight = 250
-        const innerW = 496
+        const innerW = Math.max(280, cardWidth - 36)
         const innerH = 150
 
         const skeletonElements = convertToExcalidrawElements([
@@ -5493,7 +5587,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             y: startY,
             width: cardWidth,
             height: cardHeight,
-            strokeColor: '#52715D',
+            strokeColor: '#166534',
             backgroundColor: '#F8FAF9',
             fillStyle: 'solid',
             strokeWidth: 1.5,
@@ -5507,7 +5601,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             x: startX + 18,
             y: startY + 14,
             text: `Visualizing: ${cleanTitle}...`,
-            fontSize: 14,
+            fontSize: 15,
             fontFamily: BOARD_FONT_FAMILY,
             strokeColor: INK_BOTANICAL,
             customData: { isRough: false, isDiagramSkeleton: true, normTitle, skeletonTitle: cleanTitle },
@@ -5530,10 +5624,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           // 4. Scholastic status / shimmer label centered in the inner frame
           {
             type: 'text',
-            x: startX + 84,
+            x: startX + 48,
             y: startY + 105,
             text: `Synthesizing scientific vector illustration...`,
-            fontSize: 13,
+            fontSize: 14,
             fontFamily: BOARD_FONT_FAMILY,
             strokeColor: INK_MUTED,
             customData: { isRough: false, isDiagramSkeleton: true, normTitle, skeletonTitle: cleanTitle },
@@ -5544,7 +5638,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             x: startX + 18,
             y: startY + 212,
             text: `The precision illustration will appear on this board space automatically.`,
-            fontSize: 11,
+            fontSize: 12,
             fontFamily: BOARD_FONT_FAMILY,
             strokeColor: INK_SECONDARY,
             customData: { isRough: false, isDiagramSkeleton: true, normTitle, skeletonTitle: cleanTitle },
@@ -5552,7 +5646,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         ])
 
         const merged = [...current, ...skeletonElements]
-        updateCurrentPageElements(merged, startY + cardHeight + 20)
+        updateCurrentPageElements(merged, startY + cardHeight + 18)
       } catch (err) {
         console.error('drawDiagramSkeleton error:', err)
       }
@@ -5563,16 +5657,23 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       if (!excalidrawAPI) return
       try {
         const current = getCurrentElements()
-        const normTitle = title ? title.toLowerCase().replace(/[^a-z0-9]/g, '') : null
+        const normTitle = title ? normDiagramKey(title) : null
+        const allSkeletonTitles = new Set(
+          current.filter((el: any) => el.customData?.isDiagramSkeleton).map((el: any) => el.customData?.normTitle || '')
+        )
         const filtered = current.filter((el: any) => {
           if (!el.customData?.isDiagramSkeleton) return true
-          if (!normTitle) return false
+          if (!normTitle || allSkeletonTitles.size <= 1) return false
           const sTitle = el.customData?.normTitle || ''
-          if (sTitle === normTitle) return false
-          if (sTitle && (normTitle.includes(sTitle) || sTitle.includes(normTitle))) return false
+          if (areDiagramTitlesCompatible(sTitle, normTitle)) return false
           return true
         })
         if (filtered.length !== current.length) {
+          const nonSkelMaxY = filtered.reduce((m: number, el: any) => {
+            if (!el || el.isDeleted || el.id?.startsWith('header_') || el.customData?.isRough === true || typeof el.y !== 'number') return m
+            return Math.max(m, Number(el.y) + Number(el.height || 36))
+          }, 40)
+          nextYRef.current = Math.max(40, nonSkelMaxY + 18)
           updateCurrentPageElements(filtered, nextYRef.current)
         }
       } catch (err) {
@@ -5595,7 +5696,6 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const { convertToExcalidrawElements } = await getExcalidrawModule()
         const startX = 60
         const startY = getDynamicNextY(20, true)
-        nextYRef.current = Math.max(nextYRef.current, startY + 280 + 24)
 
         // Clean markdown code blocks, script tags, and whitespace
         let cleanSvg = (svgMarkup || '').trim().replace(/^```(?:xml|svg|html)?\s*/i, '').replace(/\s*```$/i, '').trim()
@@ -5723,23 +5823,22 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const captionHeight = captionLines.length * 18
         const cardHeight = svgHeight + 56 + (captionLines.length > 0 ? captionHeight + 12 : 0) + 16
 
-        const normTitle = resolvedTitle.toLowerCase().replace(/[^a-z0-9]/g, '')
-        const rawNormTitle = (title || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+        const normTitle = normDiagramKey(resolvedTitle)
+        const rawNormTitle = normDiagramKey(title || '')
 
         let skeletonStartX: number | null = null
         let skeletonStartY: number | null = null
 
         const current = getCurrentElements()
 
-        // 1. Check strictly for matching skeleton on current page (never replace unrelated skeletons)
+        // 1. Replace matching skeleton (or the sole active skeleton if generating title differed slightly)
+        const allSkeletonEls = current.filter((el: any) => el.customData?.isDiagramSkeleton)
+        const skeletonTitles = new Set(allSkeletonEls.map((el: any) => el.customData?.normTitle || ''))
         const isSkeletonMatch = (el: any) => {
           if (!el.customData?.isDiagramSkeleton) return false
+          if (skeletonTitles.size === 1) return true
           const sTitle = el.customData?.normTitle || ''
-          if (!sTitle) return false
-          if (sTitle === normTitle || sTitle === rawNormTitle) return true
-          if (normTitle && (normTitle.includes(sTitle) || sTitle.includes(normTitle))) return true
-          if (rawNormTitle && (rawNormTitle.includes(sTitle) || sTitle.includes(rawNormTitle))) return true
-          return false
+          return areDiagramTitlesCompatible(sTitle, normTitle) || areDiagramTitlesCompatible(sTitle, rawNormTitle)
         }
 
         const matchingSkeletons = current.filter(isSkeletonMatch)
@@ -5749,11 +5848,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const isExistingSvgMatch = (el: any) => {
           if (!el.customData?.isSvgCard) return false
           const cTitle = el.customData?.normTitle || ''
-          if (!cTitle) return false
-          if (cTitle === normTitle || cTitle === rawNormTitle) return true
-          if (normTitle && (normTitle.includes(cTitle) || cTitle.includes(normTitle))) return true
-          if (rawNormTitle && (rawNormTitle.includes(cTitle) || cTitle.includes(rawNormTitle))) return true
-          return false
+          return areDiagramTitlesCompatible(cTitle, normTitle) || areDiagramTitlesCompatible(cTitle, rawNormTitle)
         }
         const hasExistingSvgCard = forceUpdate && current.some(isExistingSvgMatch)
 
@@ -5777,8 +5872,19 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           filteredElements = current.filter((el: any) => !matchingCards.includes(el))
         }
 
+        const maxFilteredBottom = filteredElements.reduce((maxB: number, el: any) => {
+          if (!el || el.isDeleted || el.id?.startsWith('header_') || el.customData?.isRough === true || typeof el.y !== 'number') {
+            return maxB
+          }
+          const h = typeof el.height === 'number' && el.height > 0 ? el.height : 38
+          return Math.max(maxB, Number(el.y) + h)
+        }, 40)
+
         const targetStartX = skeletonStartX !== null ? skeletonStartX : startX
-        const targetStartY = skeletonStartY !== null ? skeletonStartY : startY
+        const targetStartY =
+          skeletonStartY !== null
+            ? Math.max(skeletonStartY, maxFilteredBottom + 18)
+            : Math.max(startY, maxFilteredBottom + 18)
 
         const skeletons: any[] = [
           // Background card container
@@ -5890,7 +5996,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         const elements = convertToExcalidrawElements(skeletons)
         const merged = [...filteredElements, ...elements]
-        const nextYTarget = Math.max(nextYRef.current, targetStartY + cardHeight + 20)
+        const nextYTarget = Math.max(40, targetStartY + cardHeight + 20, maxFilteredBottom + 18)
+        nextYRef.current = nextYTarget
         updateCurrentPageElements(merged, nextYTarget)
         onNoteRecorded?.(`[Diagram]: ${title}${caption ? ` - ${caption}` : ''}`)
       } catch (err) {
@@ -7014,7 +7121,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               currentItemStrokeColor: INK_PRIMARY,
               currentItemFontFamily: BOARD_FONT_FAMILY,
               currentItemRoughness: 0,
-              gridModeEnabled: true,
+              gridModeEnabled: false,
               zoom: { value: boardZoomRef.current },
               scrollX: 0,
               scrollY: 0,
@@ -7053,8 +7160,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       setBoardColor: () => { },
       drawSvgDiagram: (title: string, svgMarkup: string, caption?: string, forceUpdate?: boolean) => enqueueOperation(async () => drawSvgDiagram(title, svgMarkup, caption, forceUpdate)),
       drawImage: (urlOrDataUrl: string, title?: string, caption?: string, allowAdditional?: boolean) => enqueueOperation(async () => drawImage(urlOrDataUrl, title, caption, allowAdditional)),
-      drawDiagramSkeleton,
-      clearDiagramSkeleton,
+      drawDiagramSkeleton: (title: string) => enqueueOperation(async () => drawDiagramSkeleton(title)),
+      clearDiagramSkeleton: (title?: string) => enqueueOperation(async () => clearDiagramSkeleton(title)),
       drawGraph: (type?: string) => enqueueOperation(async () => drawGraph(type)),
       drawNumericalSolution: (solution: any) => enqueueOperation(async () => drawNumericalSolution(solution)),
       drawVideoCard: (title: string, description?: string, url?: string, mimeType?: string) => enqueueOperation(async () => drawVideoCard(title, description, url, mimeType)),
@@ -7091,7 +7198,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     }))
 
     return (
-      <div className="whiteboard-container relative w-full h-full flex flex-col rounded-2xl overflow-hidden border border-[#E5E3DB] shadow-[0_10px_30px_-10px_rgba(23,24,23,0.06)]" style={{ backgroundColor: "#FAF8F4", backgroundImage: `url('${cdnAssetUrl('/landing_images/bg.jpg')}')`, backgroundRepeat: "repeat", backgroundSize: "1000px auto" }}>
+      <div className="whiteboard-container relative w-full h-full flex flex-col rounded-2xl overflow-hidden border border-[#E5E3DB] shadow-[0_10px_30px_-10px_rgba(23,24,23,0.06)]" style={{ backgroundColor: "#F7F4EC", backgroundImage: "url('/images/chalkboard-bg.jpg')", backgroundRepeat: "no-repeat", backgroundPosition: "center center", backgroundSize: "cover" }}>
         {/* Excalidraw Light Engine - 100% Uninterrupted Vertical Height */}
         <div
           ref={containerRef}
@@ -7104,7 +7211,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             onChange={handleExcalidrawChange}
             theme="light"
             viewModeEnabled={true}
-            gridModeEnabled={true}
+            gridModeEnabled={false}
             initialData={EXCALIDRAW_INITIAL_DATA}
             UIOptions={EXCALIDRAW_UI_OPTIONS}
           />

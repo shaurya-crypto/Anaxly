@@ -48,10 +48,12 @@ import {
 import {
   evaluateCrashDayUnlock,
   hasUnlimitedCurriculumAccess,
+  isCurriculumExplicitlyUnlocked,
   isMainCourseLaunched,
   ProgramEntitlementSummary,
   todayIST,
 } from '@/lib/programAccess'
+import { getSubjectTone, SCHOLASTIC_TONES } from '@/lib/scholasticTones'
 
 export interface ScheduleChapter {
   moduleId: string
@@ -286,6 +288,17 @@ export function ScheduleView({
   const customTimetableTasks = dayTasks.filter((t) => !t.id.startsWith('cc-'))
   const dayDoneCount = dayTasks.filter((t) => t.done).length
   const isDayCompletelyDone = dayTasks.length > 0 && dayDoneCount === dayTasks.length
+
+  const moduleCurrMap = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const ch of chapters) {
+      if (ch.moduleId && ch.curriculumId) map.set(ch.moduleId, ch.curriculumId)
+    }
+    return map
+  }, [chapters])
+
+  const isTaskExplicitlyUnlocked = (t: ScheduleTask) =>
+    Boolean(t.moduleId && isCurriculumExplicitlyUnlocked(entitlement, moduleCurrMap.get(t.moduleId)))
 
   const hasCrashCourseAccess = Boolean(entitlement?.hasCrashCourse)
   const unlockAllCrashDays = hasUnlimitedAccess
@@ -616,10 +629,10 @@ export function ScheduleView({
                       </div>
                     ) : isSundayPractice && ccDay ? (
                       <div className="space-y-0.5">
-                        <span className="hidden truncate rounded-md border border-secondary/30 bg-secondary/10 px-1.5 py-0.5 text-[11px] font-medium text-secondary sm:block">
+                        <span className={`hidden truncate rounded-md border px-1.5 py-0.5 text-[11px] font-medium sm:block ${SCHOLASTIC_TONES.amber.chip}`}>
                           Sunday test · 1h
                         </span>
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-secondary/15 text-secondary sm:hidden" title="Sunday practice"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">edit_note</span></span>
+                        <span className={`inline-flex h-5 w-5 items-center justify-center rounded border sm:hidden ${SCHOLASTIC_TONES.amber.iconBox}`} title="Sunday practice"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">edit_note</span></span>
                         <span className="hidden truncate text-[10px] text-ink-secondary sm:block">
                           {ccDay.mockScope}
                         </span>
@@ -630,16 +643,19 @@ export function ScheduleView({
                           {tasks
                             .filter((t) => t.kind === 'lesson' || !t.id.startsWith('cc-'))
                             .slice(0, 2)
-                            .map((t) => (
-                              <span
-                                key={t.id}
-                                className={`truncate rounded border px-1.5 py-0.5 text-[11px] ${KIND_META[t.kind].chip} ${
-                                  t.done ? 'line-through opacity-70' : ''
-                                }`}
-                              >
-                                {t.title.replace(/^([A-Za-z]+)\s–\s/, '$1: ')}
-                              </span>
-                            ))}
+                            .map((t) => {
+                              const subjTone = t.subject ? getSubjectTone(t.subject) : null
+                              return (
+                                <span
+                                  key={t.id}
+                                  className={`truncate rounded border px-1.5 py-0.5 text-[11px] ${
+                                    subjTone ? subjTone.chip : KIND_META[t.kind].chip
+                                  } ${t.done ? 'line-through opacity-70' : ''}`}
+                                >
+                                  {t.title.replace(/^([A-Za-z]+)\s–\s/, '$1: ')}
+                                </span>
+                              )
+                            })}
                           <span className="text-[10px] text-ink-muted tabular-nums">
                             {ccDay
                               ? `${tasks.filter((t) => t.id.startsWith('cc-') && t.kind === 'lesson').length} classes${
@@ -649,12 +665,17 @@ export function ScheduleView({
                           </span>
                         </div>
                         <div className="flex flex-wrap gap-1 sm:hidden">
-                          {tasks.slice(0, 6).map((t) => (
-                            <span
-                              key={t.id}
-                              className={`h-1.5 w-1.5 rounded-full ${t.done ? 'bg-accent-sage' : KIND_META[t.kind].dot}`}
-                            />
-                          ))}
+                          {tasks.slice(0, 6).map((t) => {
+                            const subjTone = t.subject ? getSubjectTone(t.subject) : null
+                            return (
+                              <span
+                                key={t.id}
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                  t.done ? 'bg-accent-sage' : subjTone ? subjTone.dot : KIND_META[t.kind].dot
+                                }`}
+                              />
+                            )
+                          })}
                         </div>
                       </>
                     ) : null}
@@ -816,6 +837,8 @@ export function ScheduleView({
                           todayIso: today,
                           unlockAllCrashDays,
                         })
+                        const explicitChapterOk = isTaskExplicitlyUnlocked(t)
+                        const taskUnlocked = unlock.unlocked || explicitChapterOk
                         return (
                           <li key={t.id}>
                             <DashCard
@@ -828,7 +851,7 @@ export function ScheduleView({
                                 <button
                                   type="button"
                                   onClick={() => toggleDone(t.id)}
-                                  disabled={selectedDayLocked}
+                                  disabled={selectedDayLocked && !explicitChapterOk}
                                   aria-pressed={t.done}
                                   aria-label={t.done ? `Mark "${t.title}" incomplete` : `Mark "${t.title}" done`}
                                   className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center disabled:cursor-not-allowed disabled:opacity-40 justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
@@ -846,7 +869,7 @@ export function ScheduleView({
                                       {to12h(t.start)} – {to12h(endTime(t.start, t.durationMin))}
                                     </span>
                                     {t.subject && (
-                                      <span className="rounded-md bg-primary/10 px-2 py-0.5 font-medium text-primary">
+                                      <span className={`rounded-md border px-2 py-0.5 font-medium ${getSubjectTone(t.subject).chip}`}>
                                         {t.subject}
                                       </span>
                                     )}
@@ -858,7 +881,7 @@ export function ScheduleView({
                               </div>
 
                               <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
-                                {unlock.unlocked ? (
+                                {taskUnlocked ? (
                                   <Link
                                     href={
                                       t.moduleId
@@ -997,7 +1020,11 @@ export function ScheduleView({
                   {customTimetableTasks.map((t) => {
                     const meta = KIND_META[t.kind]
                     const matchedChapter = t.moduleId ? chapters.find((c) => c.moduleId === t.moduleId) : null
-                    const isMainBlocked = Boolean(t.moduleId) && !mainLaunched && matchedChapter?.courseMode !== 'crash_course'
+                    const isMainBlocked =
+                      Boolean(t.moduleId) &&
+                      !mainLaunched &&
+                      matchedChapter?.courseMode !== 'crash_course' &&
+                      !isTaskExplicitlyUnlocked(t)
                     return (
                       <li key={t.id}>
                         <DashCard

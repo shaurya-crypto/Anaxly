@@ -35,6 +35,7 @@ import {
   evaluateModuleClassAccess,
   getCurriculumCourseMode,
   hasUnlimitedCurriculumAccess,
+  isCurriculumExplicitlyUnlocked,
   isMainCourseLaunched,
   ProgramEntitlementSummary,
   todayIST,
@@ -52,6 +53,7 @@ import {
 import { FocusPointsPill } from '@/components/dashboard/focus/FocusPointsPill'
 import { RecoveryQuestCard } from '@/components/dashboard/focus/RecoveryQuestCard'
 import { StreakRewardsCard } from '@/components/dashboard/focus/StreakRewardsCard'
+import { getSubjectTone } from '@/lib/scholasticTones'
 import { Coins, Mail, MessageSquareQuote, TrendingDown } from 'lucide-react'
 import type { NotificationsSummary } from '@/lib/notifications/notificationTypes'
 
@@ -387,6 +389,8 @@ export function StitchDashboardView({
 
   const hasUnlimitedAccess = hasUnlimitedCurriculumAccess(entitlement, profile)
   const mainLaunched = isMainCourseLaunched() || hasUnlimitedAccess
+  const hasExplicitChapterUnlocks = Boolean(entitlement?.unlockedCurriculumIds?.length)
+  const canOpenSyllabus = mainLaunched || hasExplicitChapterUnlocks
 
   // Universe of curriculums available to the student (deduplicated by id)
   const allAvailableCurriculums = useMemo(() => {
@@ -429,7 +433,12 @@ export function StitchDashboardView({
   }, [crashCourseCurriculums, modules, progressRecords])
 
   const isCoursePlayable = (curr: Curriculum | null | undefined) =>
-    Boolean(curr && (mainLaunched || getCurriculumCourseMode(curr) === 'crash_course'))
+    Boolean(
+      curr &&
+        (mainLaunched ||
+          getCurriculumCourseMode(curr) === 'crash_course' ||
+          isCurriculumExplicitlyUnlocked(entitlement, curr.id))
+    )
 
   const activeCourse = (() => {
     if (isCoursePlayable(primaryCurriculum)) {
@@ -612,7 +621,10 @@ export function StitchDashboardView({
   // un-enrolled chapters like Ch 8–14 never fall back onto wrong enrolled chapters)
   const scheduleChapters = useMemo(() => {
     const sourceCurriculums = allAvailableCurriculums.filter(
-      (c) => mainLaunched || getCurriculumCourseMode(c) === 'crash_course'
+      (c) =>
+        mainLaunched ||
+        getCurriculumCourseMode(c) === 'crash_course' ||
+        isCurriculumExplicitlyUnlocked(entitlement, c.id)
     )
     const doneSet = new Set(
       progressRecords.filter((p) => p.status === 'completed' || !!p.completed_at).map((p) => p.syllabus_module_id)
@@ -751,38 +763,33 @@ export function StitchDashboardView({
     const inProgModule = cModules.find((m) => isModuleInProgress(m.id))
     const nextMod = inProgModule || cModules.find((m) => !isModuleComplete(m.id)) || cModules[0]
 
+    const tone = getSubjectTone(`${curr.category || ''} ${curr.title || ''}`)
     let iconName = 'biotech'
     let statusLabel = cPercent === 100 ? 'Done' : cPercent > 0 ? `${cPercent}%` : ''
-    let statusColor = cPercent > 0 ? 'text-secondary' : 'text-ink-muted'
-    let progressBg = 'bg-secondary'
+    let statusColor = cPercent > 0 ? tone.ink : 'text-ink-muted'
+    const progressBg = tone.bar
     let unitLabel = nextMod ? `Unit ${nextMod.order_index}: ${nextMod.title.split(':')[0]}` : (curr.category || 'Academic Track')
 
     const catLower = `${curr.category || ''} ${curr.title || ''}`.toLowerCase()
     if (catLower.includes('chem')) {
       iconName = 'science'
-      progressBg = 'bg-primary'
     } else if (catLower.includes('phys')) {
       iconName = 'bolt'
-      progressBg = 'bg-primary'
     } else if (catLower.includes('calc') || catLower.includes('math')) {
       iconName = 'functions'
-      progressBg = 'bg-ink-primary'
     } else if (catLower.includes('bio')) {
       iconName = 'eco'
-      progressBg = 'bg-secondary'
     } else if (catLower.includes('account')) {
       iconName = 'receipt_long'
-      progressBg = 'bg-ink-primary'
     } else if (catLower.includes('business')) {
       iconName = 'business_center'
-      progressBg = 'bg-primary'
     } else if (catLower.includes('econom')) {
       iconName = 'trending_up'
-      progressBg = 'bg-secondary'
     }
 
     return {
       curriculum: curr,
+      tone,
       iconName,
       statusLabel,
       statusColor,
@@ -915,7 +922,7 @@ export function StitchDashboardView({
 
   const itemsBeforeAndTools: NavItem[] = [
     { id: 'home', label: 'Home', icon: 'home', onSelect: () => goToView('home') },
-    ...(mainLaunched ? [{ id: 'syllabus' as const, label: 'Syllabus', icon: 'menu_book', onSelect: () => goToView('syllabus') }] : []),
+    ...(canOpenSyllabus ? [{ id: 'syllabus' as const, label: 'Syllabus', icon: 'menu_book', onSelect: () => goToView('syllabus') }] : []),
     { id: 'schedule', label: 'Schedule', icon: 'calendar_month', onSelect: () => goToView('schedule') },
     { id: 'practice', label: 'Practice', icon: 'edit_note', onSelect: () => goToView('practice') },
     {
@@ -1126,7 +1133,9 @@ export function StitchDashboardView({
                     </span>
                     <span className="text-white/60">· {formatShortISTDate(focusCrashDate)}</span>
                     {todayCrashDay?.type === 'mock' && (
-                      <span className="text-white/70">· Weekly 3-hr mock</span>
+                      <span className="rounded-md border border-[var(--tone-amber-border)]/45 bg-[var(--tone-amber-soft)]/15 px-2 py-0.5 text-xs font-medium text-[var(--tone-amber-soft)]">
+                        Weekly 3-hr mock
+                      </span>
                     )}
                   </div>
 
@@ -1211,13 +1220,13 @@ export function StitchDashboardView({
                     aria-label={`${todayCrashPercent}% of Day ${todayCrashDayNumber} crash course content complete`}
                   >
                     <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-                      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="10" />
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="10" />
                       <circle
                         cx="60"
                         cy="60"
                         r="52"
                         fill="none"
-                        stroke="#FFFFFF"
+                        stroke={todayCrashPercent > 0 ? '#6EE7B7' : '#FFFFFF'}
                         strokeWidth="10"
                         strokeLinecap="round"
                         strokeDasharray={2 * Math.PI * 52}
@@ -1266,18 +1275,23 @@ export function StitchDashboardView({
 
               <div className="grid grid-cols-2 gap-4 lg:col-span-7">
                 <StatTile
+                  tone="amber"
+                  icon={<span aria-hidden="true" className="material-symbols-outlined text-sm">bolt</span>}
                   label="Day streak"
                   value={currentStreak}
                   unit={currentStreak === 1 ? 'day' : 'days'}
                   hint={currentStreak > 0 ? 'Keep it going today' : 'Start your streak today'}
                 />
                 <StatTile
+                  tone="cobalt"
+                  icon={<span aria-hidden="true" className="material-symbols-outlined text-sm">schedule</span>}
                   label="Hours studied"
                   value={studyHours}
                   unit="hrs"
                   hint={Number(studyHours) > 0 ? 'Across all sessions' : 'No study time recorded yet'}
                 />
                 <StatTile
+                  tone="sage"
                   role="button"
                   tabIndex={0}
                   onClick={() => document.getElementById('lesson-history-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
@@ -1289,12 +1303,15 @@ export function StitchDashboardView({
                   }}
                   className="cursor-pointer transition-[border-color,background-color,transform] hover:border-ink-muted active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                   aria-label={`Chapters completed: ${completedChaptersCount} of ${totalChaptersCount}. Scroll to lesson history.`}
+                  icon={<span aria-hidden="true" className="material-symbols-outlined text-sm">task_alt</span>}
                   label="Chapters completed"
                   value={`${completedChaptersCount} of ${totalChaptersCount}`}
                   unit="done"
                   hint={completedChaptersCount > 0 ? `${completedChaptersCount} chapters done · View history below` : 'Finish every lesson in a chapter to complete it'}
                 />
                 <StatTile
+                  tone="teal"
+                  icon={<span aria-hidden="true" className="material-symbols-outlined text-sm">school</span>}
                   label="Lessons mastered"
                   value={totalMasteryLessons}
                   hint={totalMasteryLessons > 0 ? 'Verified by mastery checks' : 'Finish a lesson to begin'}
@@ -1304,13 +1321,13 @@ export function StitchDashboardView({
 
             {/* Moved Activity Overview Cards: Focus standing, Total tokens used, Parent alerts, Tutor rating */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              <div className="rounded-[24px] border border-border-subtle bg-canvas-soft/90 p-1.5 lg:col-span-5">
+              <div className="rounded-[24px] border border-[var(--tone-cobalt-border)] bg-[var(--tone-cobalt-soft)]/50 p-1.5 lg:col-span-5">
                 <div className="flex h-full flex-col justify-between gap-4 rounded-[18px] border border-border-subtle/80 bg-surface p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-xs font-medium text-ink-muted">Focus standing</p>
                       <div className="mt-1 flex items-baseline gap-2.5">
-                        <span className="text-3xl font-semibold tracking-tight tabular-nums text-ink-primary">
+                        <span className="text-3xl font-semibold tracking-tight tabular-nums text-[var(--tone-cobalt-ink)]">
                           {notifSummary ? notifSummary.focusPoints : '--'}
                         </span>
                         <span className="text-xs font-medium text-ink-muted">
@@ -1322,7 +1339,7 @@ export function StitchDashboardView({
                       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums ${
                         (notifSummary?.focusDrops7d ?? 0) > 0
                           ? 'border-red-200 bg-red-50 text-red-700'
-                          : 'border-accent-sage-border bg-accent-sage-soft text-accent-sage'
+                          : 'border-[var(--tone-sage-border)] bg-[var(--tone-sage-soft)] text-[var(--tone-sage-ink)]'
                       }`}
                     >
                       <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1350,12 +1367,14 @@ export function StitchDashboardView({
               </div>
 
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 lg:col-span-7">
-                <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-4">
+                <div className="flex flex-col justify-between rounded-2xl border border-[var(--tone-amber-border)] border-t-2 border-t-[var(--tone-amber-ink)] bg-surface p-4">
                   <div className="flex items-center justify-between text-xs text-ink-muted">
                     <span>Total tokens used</span>
-                    <Coins className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--tone-amber-border)] bg-[var(--tone-amber-soft)] text-[var(--tone-amber-ink)]">
+                      <Coins className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                   </div>
-                  <p className="mt-2 text-2xl font-semibold tabular-nums text-ink-primary">
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--tone-amber-ink)]">
                     {notifSummary ? notifSummary.tokensUsedTotal : '--'}
                   </p>
                   <button
@@ -1369,12 +1388,14 @@ export function StitchDashboardView({
                   </button>
                 </div>
 
-                <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-4">
+                <div className="flex flex-col justify-between rounded-2xl border border-[var(--tone-plum-border)] border-t-2 border-t-[var(--tone-plum-ink)] bg-surface p-4">
                   <div className="flex items-center justify-between text-xs text-ink-muted">
                     <span>Parent alerts sent</span>
-                    <Mail className="h-4 w-4 text-accent-warm" aria-hidden="true" />
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--tone-plum-border)] bg-[var(--tone-plum-soft)] text-[var(--tone-plum-ink)]">
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                   </div>
-                  <p className="mt-2 text-2xl font-semibold tabular-nums text-ink-primary">
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--tone-plum-ink)]">
                     {notifSummary ? notifSummary.parentEmailsSent : '--'}
                   </p>
                   <Link
@@ -1385,12 +1406,14 @@ export function StitchDashboardView({
                   </Link>
                 </div>
 
-                <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-4">
+                <div className="flex flex-col justify-between rounded-2xl border border-[var(--tone-sage-border)] border-t-2 border-t-[var(--tone-sage-ink)] bg-surface p-4">
                   <div className="flex items-center justify-between text-xs text-ink-muted">
                     <span>Tutor rating</span>
-                    <MessageSquareQuote className="h-4 w-4 text-accent-sage" aria-hidden="true" />
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--tone-sage-border)] bg-[var(--tone-sage-soft)] text-[var(--tone-sage-ink)]">
+                      <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                   </div>
-                  <p className="mt-2 text-2xl font-semibold tabular-nums text-ink-primary">
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--tone-sage-ink)]">
                     {notifSummary?.avgTutorRating != null ? `${notifSummary.avgTutorRating.toFixed(1)}/10` : '--'}
                   </p>
                   <p className="mt-1 text-xs text-ink-secondary tabular-nums">
@@ -1524,8 +1547,10 @@ export function StitchDashboardView({
                         </div>
                         <div className="flex shrink-0 items-center gap-2.5">
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                              isDone ? 'bg-accent-primary-soft text-accent-sage' : 'bg-canvas-soft text-ink-secondary'
+                            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                              isDone
+                                ? 'border-[var(--tone-sage-border)] bg-[var(--tone-sage-soft)] text-[var(--tone-sage-ink)]'
+                                : 'border-[var(--tone-amber-border)] bg-[var(--tone-amber-soft)] text-[var(--tone-amber-ink)]'
                             }`}
                           >
                             {isDone ? 'Done' : 'In progress'}
@@ -1631,16 +1656,18 @@ export function StitchDashboardView({
                 {subjectCards.map((card, idx) => (
                   <div
                     key={card.curriculum.id || idx}
-                    className="bg-surface rounded-2xl border border-border-subtle p-6 shadow-soft flex flex-col justify-between hover:border-ink-muted transition-colors"
+                    className={`bg-surface rounded-2xl border border-border-subtle ${card.tone.topRule} p-6 shadow-soft flex flex-col justify-between hover:border-border-strong transition-colors`}
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="w-9 h-9 rounded-xl bg-surface-container-low border border-border-subtle flex items-center justify-center text-secondary">
+                        <span className={`w-9 h-9 rounded-xl border flex items-center justify-center ${card.tone.iconBox}`}>
                           <span className="material-symbols-outlined text-xl">{card.iconName}</span>
                         </span>
-                        <span className={`text-xs ${card.statusColor} font-semibold`}>
-                          {card.statusLabel}
-                        </span>
+                        {card.statusLabel && (
+                          <span className={`rounded-md border px-2 py-0.5 text-xs font-semibold tabular-nums ${card.tone.chip}`}>
+                            {card.statusLabel}
+                          </span>
+                        )}
                       </div>
 
                       <div>
@@ -1719,7 +1746,7 @@ export function StitchDashboardView({
           </section>
 
           </>)}
-          {(view === 'syllabus' || view === 'learn') && !mainLaunched && (
+          {(view === 'syllabus' || view === 'learn') && !canOpenSyllabus && (
             <section className="rounded-3xl border border-border-subtle bg-surface p-8 text-center space-y-4">
               <h2 className="font-editorial text-2xl text-ink-primary">Full Syllabus opens at Main Launch</h2>
               <p className="mx-auto max-w-md text-sm text-ink-secondary">
@@ -1736,7 +1763,7 @@ export function StitchDashboardView({
               </div>
             </section>
           )}
-          {(view === 'syllabus' || view === 'learn') && mainLaunched && (
+          {(view === 'syllabus' || view === 'learn') && canOpenSyllabus && (
       <div className="w-full bg-surface border border-border-subtle rounded-3xl overflow-hidden shadow-xs flex flex-col text-ink-primary">
           {/* Header */}
           <div className="p-6 md:p-7 border-b border-border-subtle bg-surface/95 flex flex-col gap-3">
@@ -1746,7 +1773,7 @@ export function StitchDashboardView({
                   Syllabus
                 </h2>
               </div>
-              {!mainLaunched && (
+              {!canOpenSyllabus && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-canvas-soft/80 px-3 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur-xs">
                   <span aria-hidden="true" className="material-symbols-outlined text-sm">schedule</span>
                   <span>Coming soon</span>
@@ -1757,9 +1784,9 @@ export function StitchDashboardView({
             {/* Subject Selector Tabs */}
             {syllabusSubjects.length > 1 && (
               <div
-                aria-hidden={!mainLaunched ? 'true' : undefined}
+                aria-hidden={!canOpenSyllabus ? 'true' : undefined}
                 className={`flex items-center gap-2 mt-2 pt-3 border-t border-border-subtle/60 overflow-x-auto no-scrollbar ${
-                  !mainLaunched ? 'pointer-events-none select-none blur-[2px] opacity-65' : ''
+                  !canOpenSyllabus ? 'pointer-events-none select-none blur-[2px] opacity-65' : ''
                 }`}
               >
                 <span className="font-label-micro text-xs text-ink-muted shrink-0 mr-1">
@@ -1771,7 +1798,7 @@ export function StitchDashboardView({
                     <button
                       key={sub}
                       type="button"
-                      disabled={!mainLaunched}
+                      disabled={!canOpenSyllabus}
                       onClick={() => {
                         setSelectedSyllabusCategory(sub)
                         const firstCh = mainSyllabusCurriculums.find((c) => (c.category || 'General') === sub)
@@ -1794,9 +1821,9 @@ export function StitchDashboardView({
           {/* Syllabus Body: blurred preview + Coming Soon overlay until Next Year launch */}
           <div className="relative flex-1 overflow-hidden">
           <div
-            aria-hidden={!mainLaunched ? 'true' : undefined}
+            aria-hidden={!canOpenSyllabus ? 'true' : undefined}
             className={`p-6 md:p-7 space-y-6 ${
-              !mainLaunched ? 'pointer-events-none select-none blur-[4px] opacity-75' : 'overflow-y-auto'
+              !canOpenSyllabus ? 'pointer-events-none select-none blur-[4px] opacity-75' : 'overflow-y-auto'
             }`}
           >
             {/* Chapters Navigator */}
@@ -2039,11 +2066,13 @@ export function StitchDashboardView({
                           ) : (
                             <span />
                           )}
-                          {!mainLaunched || !todayHeroUnlock.unlocked ? (
+                          {!(isCurriculumExplicitlyUnlocked(entitlement, mod.curriculum_id) || (mainLaunched && todayHeroUnlock.unlocked)) ? (
                             <span className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-canvas-soft/85 px-3.5 py-2 text-xs font-medium text-ink-muted backdrop-blur-xs">
                               <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
                               <span>
-                                {!todayHeroUnlock.unlocked && todayHeroUnlock.reason === 'crash_before_date'
+                                {!isCurriculumExplicitlyUnlocked(entitlement, mod.curriculum_id) && !mainLaunched
+                                  ? 'Coming soon'
+                                  : !todayHeroUnlock.unlocked && todayHeroUnlock.reason === 'crash_before_date'
                                   ? `Starts ${formatShortISTDate(focusCrashDate)}`
                                   : 'Coming soon'}
                               </span>
@@ -2086,7 +2115,7 @@ export function StitchDashboardView({
             </div>
           </div>
 
-          {!mainLaunched && (
+          {!canOpenSyllabus && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-canvas/55 p-6 backdrop-blur-[2px]">
               <DashCard size="lg" className="max-w-md w-full space-y-4 border-border-subtle bg-surface/95 p-7 text-center shadow-sm">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-border-subtle bg-canvas-soft text-secondary">

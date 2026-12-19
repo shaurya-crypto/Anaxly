@@ -17,6 +17,7 @@ export interface WaitlistEntitlement {
   approvedFreeOrBeta: boolean
   unlockAllCrashDays?: boolean
   unlimitedAccess?: boolean
+  unlockedCurriculumIds?: string[]
   source: 'waitlist_orders' | 'waitlist' | 'none'
   testUnlockAll?: boolean
 }
@@ -57,6 +58,7 @@ export function emptyEntitlement(email = ''): WaitlistEntitlement {
     approvedFreeOrBeta: false,
     unlockAllCrashDays: false,
     unlimitedAccess: false,
+    unlockedCurriculumIds: [],
     source: 'none',
   }
 }
@@ -84,7 +86,7 @@ export async function getWaitlistEntitlementForEmail(
     try {
       const admin = createAdminClient()
 
-      const [{ data: orders }, { data: waitlistRow }] = await Promise.all([
+      const [{ data: orders }, { data: waitlistRow }, { data: entitlementRows }] = await Promise.all([
         admin
           .from('waitlist_orders')
           .select('plan, product_type, status, paid_at')
@@ -96,7 +98,22 @@ export async function getWaitlistEntitlementForEmail(
           .select('plan, payment_status, approved, subscription_ends_at, applied_code')
           .eq('email', email)
           .maybeSingle(),
+        admin
+          .from('waitlist_entitlements')
+          .select('feature_key, expires_at')
+          .eq('email', email)
+          .like('feature_key', 'curriculum_unlock:%'),
       ])
+
+      const nowMs = Date.now()
+      const unlockedCurriculumIds = Array.from(
+        new Set(
+          (entitlementRows || [])
+            .filter((row: any) => !row?.expires_at || new Date(row.expires_at).getTime() > nowMs)
+            .map((row: any) => String(row?.feature_key || '').slice('curriculum_unlock:'.length).trim())
+            .filter((id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))
+        )
+      )
 
       let crashCoursePlan: WaitlistCrashPlan | null = null
       let mainPlan: WaitlistMainPlan | null = null
@@ -143,6 +160,7 @@ export async function getWaitlistEntitlementForEmail(
         approvedFreeOrBeta: Boolean(waitlistRow?.approved),
         unlockAllCrashDays: hasUnlimitedGrant,
         unlimitedAccess: hasUnlimitedGrant,
+        unlockedCurriculumIds,
         source,
       }
     } catch (err) {

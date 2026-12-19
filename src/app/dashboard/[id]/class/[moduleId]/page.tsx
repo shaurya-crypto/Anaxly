@@ -2015,7 +2015,8 @@ CRITICAL DIRECTIVE:
       return
     }
 
-    if (isStudentQuestionOrDoubt(cleanAnswer)) {
+    const isAskingForVisualOrImage = /\b(?:give\s+me\s+(?:an?\s+)?(?:image|diagram|picture|figure|schematic|chart|graph)|show\s+(?:me\s+)?(?:an?\s+)?(?:image|diagram|picture|figure|schematic|chart|graph)|draw\s+(?:an?\s+)?(?:image|diagram|picture|figure|schematic|chart|graph)|visuali[sz]e)\b/i.test(cleanAnswer)
+    if (isStudentQuestionOrDoubt(cleanAnswer) || isAskingForVisualOrImage) {
       hasConfirmedUnderstandingRef.current = false
       studentHasActiveDoubtRef.current = true
       lastVerdictStatusRef.current = 'neutral'
@@ -2029,10 +2030,10 @@ CRITICAL DIRECTIVE:
       sendTextMessage(
         `[STUDENT QUESTION / DOUBT ON CURRENT CONCEPT]: The student asked: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
-1. Answer the student's question directly in simple, everyday language with a relatable example.
-2. WRITE OR VISUALIZE AS YOU EXPLAIN: Use write_chalkboard, plot_mathematical_graph, or render_svg_diagram so the student sees the answer clearly on the board as you speak.
+1. ${isAskingForVisualOrImage ? 'The student is explicitly asking for an image/diagram! YOU MUST call `render_svg_diagram(title="...", what="...", question_context="' + cleanAnswer.replace(/"/g, "'") + '")` (or `plot_mathematical_graph` if mathematical) FIRST so our Vector DB lookup / SVG renderer displays it on the board BEFORE explaining it!' : 'Answer the student\'s question directly from the very beginning in simple, everyday words with a relatable example.'}
+2. WRITE OR VISUALIZE AS YOU EXPLAIN: Use \`write_chalkboard\`, \`plot_mathematical_graph\`, or \`render_svg_diagram\` + \`highlight_text\` (to underline key terms on the board) as you speak.
 3. STRICT LOCK: DO NOT evaluate this as a test answer, and DO NOT call concept_completed or advance to the next concept.
-4. Keep helping on the CURRENT concept until the student's doubt is completely cleared.`,
+4. HARD STOP AFTER QUESTION: The instant you ask any check-in or follow-up question, STOP speaking immediately and wait silently.`,
         cleanAnswer
       )
       return
@@ -2354,12 +2355,14 @@ CRITICAL DIRECTIVE:
 
       chalkboardRef.current?.drawNote?.(`Student Query: ${cleanAnswer}`, 'coral')
       unlockConfusionVisualsForConcept(currentConceptIndexRef.current, cleanAnswer)
+      const isAskingForVisualOrImage = /\b(?:image|diagram|picture|figure|schematic|chart|graph|draw|show\s+me|visuali[sz]e)\b/i.test(cleanAnswer)
       sendTextMessage(
         `[STUDENT QUESTION / DOUBT ON CURRENT CONCEPT]: The student asked: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
-1. Answer clearly in simple everyday language while writing/visualizing on the chalkboard (write_chalkboard, plot_mathematical_graph, or render_svg_diagram).
-2. STRICT LOCK: DO NOT evaluate this as a test answer, and DO NOT call concept_completed or advance to the next concept.
-3. Keep answering on the CURRENT concept until the student's doubt is completely cleared.`
+1. ${isAskingForVisualOrImage ? 'The student is explicitly asking for a visual/diagram/image! YOU MUST call `render_svg_diagram(title="...", what="...", question_context="' + cleanAnswer.replace(/"/g, "'") + '")` (or `plot_mathematical_graph` if mathematical) FIRST so the Vector DB lookup/diagram actually renders on the board BEFORE explaining it!' : 'Answer clearly in simple everyday language from the very basics while writing/visualizing on the chalkboard (`write_chalkboard`, `plot_mathematical_graph`, or `render_svg_diagram`).'}
+2. Explain simply in extreme detail as if teaching from scratch, using highlight_text to underline key words on the board.
+3. STRICT LOCK: DO NOT evaluate this as a test answer, and DO NOT call concept_completed or advance to the next concept.
+4. HARD STOP AFTER QUESTION: When you ask the student any question to check understanding, STOP speaking immediately and wait silently.`
       )
       return
     }
@@ -6258,13 +6261,21 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             }
           }
 
-          const executeLiveDiagramGeneration = (
+          const executeLiveDiagramGeneration = async (
             targetConceptTitle: string,
             explicitCaption?: string,
             explicitWhat?: string,
             matchedVisual?: any,
             explicitQuestionContext?: string
-          ) => {
+          ): Promise<{
+            status: 'ok' | 'failed'
+            title?: string
+            svg?: string
+            cacheHit?: boolean
+            cacheSource?: string
+            whatToExplain?: string
+            reason?: string
+          }> => {
             const matched = matchedVisual
             const vPlan = (activeModule?.visual_lesson_plan as any) || {}
             const isGraph =
@@ -6286,82 +6297,90 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               ? Math.max(0, Math.round((Date.now() - sessionConnectedAtRef.current) / 1000))
               : 0
 
-            fetch('/api/diagram/generate', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              signal: genController.signal,
-              body: JSON.stringify({
-                title: targetConceptTitle,
-                subject: resolvedSubject,
-                classLevel: resolvedClassLevel,
-                topic: chapterName || activeModule?.title || '',
-                moduleName: activeModule?.title || '',
-                questionContext: explicitQuestionContext || selectedPyqQuestion || '',
-                classElapsedSeconds: elapsedSeconds,
-                context: targetConceptTitle,
-                existingSvg: '',
-                whyNeeded: matchedVisual?.why_needed || '',
-                whatToExplain: matchedVisual?.what_to_explain || explicitCaption || '',
-                whatToMake: explicitWhat || matched?.what_to_make || '',
-                refinementPrompt: explicitCaption || '',
-                visualType: resolvedVisualType,
-                interactiveMathFormula: matchedVisual?.interactive_math_formula || '',
-                moduleId: activeModule?.id,
-                conceptIndex: currentConceptIndexRef.current,
-                conceptTitle: targetConceptTitle,
-                animationType: 'moving_points_and_pulsing_glow',
-                isLiveClass: true,
-                source: 'live_classroom',
-              }),
-            })
-              .then((res) => {
-                clearTimeout(genTimer)
-                return res.ok ? res.json() : null
+            try {
+              const res = await fetch('/api/diagram/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: genController.signal,
+                body: JSON.stringify({
+                  title: targetConceptTitle,
+                  subject: resolvedSubject,
+                  classLevel: resolvedClassLevel,
+                  topic: chapterName || activeModule?.title || '',
+                  moduleName: activeModule?.title || '',
+                  questionContext: explicitQuestionContext || selectedPyqQuestion || '',
+                  classElapsedSeconds: elapsedSeconds,
+                  context: targetConceptTitle,
+                  existingSvg: '',
+                  whyNeeded: matchedVisual?.why_needed || '',
+                  whatToExplain: matchedVisual?.what_to_explain || explicitCaption || '',
+                  whatToMake: explicitWhat || matched?.what_to_make || '',
+                  refinementPrompt: explicitCaption || '',
+                  visualType: resolvedVisualType,
+                  interactiveMathFormula: matchedVisual?.interactive_math_formula || '',
+                  moduleId: activeModule?.id,
+                  conceptIndex: currentConceptIndexRef.current,
+                  conceptTitle: targetConceptTitle,
+                  animationType: 'moving_points_and_pulsing_glow',
+                  isLiveClass: true,
+                  source: 'live_classroom',
+                }),
               })
-              .then((data) => {
-                setGeneratingDiagramTitle(null)
-                if (data?.svg && data.svg.includes('<svg')) {
-                  chalkboardRef.current?.drawSvgDiagram?.(
-                    data.title || targetConceptTitle,
-                    data.svg,
-                    data.caption || explicitCaption || data.what_to_explain,
-                    true
-                  )
-                  if (activeModule?.id) {
-                    if (!vPlan.concept_visuals) vPlan.concept_visuals = []
-                    if (matchedVisual) {
-                      matchedVisual.svg = data.svg
-                      matchedVisual.diagram_svg = data.svg
-                      matchedVisual.refined_by_tier2 = true
-                      matchedVisual.tier2_refined_at = data.tier2_refined_at || new Date().toISOString()
-                    } else {
-                      vPlan.concept_visuals.push({
-                        concept_title: targetConceptTitle,
-                        diagram_title: data.title || targetConceptTitle,
-                        svg: data.svg,
-                        diagram_svg: data.svg,
-                        what_to_make: data.what_to_make || explicitWhat || '',
-                        what_to_explain: data.what_to_explain || '',
-                        why_needed: data.why_needed || '',
-                        visual_type: data.visual_type || 'diagram',
-                        interactive_math_formula: data.interactive_math_formula || '',
-                        refined_by_tier2: true,
-                        tier2_refined_at: data.tier2_refined_at || new Date().toISOString(),
-                      })
-                    }
+              clearTimeout(genTimer)
+              const data = res.ok ? await res.json() : null
+              setGeneratingDiagramTitle(null)
+
+              if (data?.svg && data.svg.includes('<svg')) {
+                await chalkboardRef.current?.drawSvgDiagram?.(
+                  data.title || targetConceptTitle,
+                  data.svg,
+                  data.caption || explicitCaption || data.what_to_explain,
+                  true
+                )
+                if (activeModule?.id) {
+                  if (!vPlan.concept_visuals) vPlan.concept_visuals = []
+                  if (matchedVisual) {
+                    matchedVisual.svg = data.svg
+                    matchedVisual.diagram_svg = data.svg
+                    matchedVisual.refined_by_tier2 = true
+                    matchedVisual.tier2_refined_at = data.tier2_refined_at || new Date().toISOString()
+                  } else {
+                    vPlan.concept_visuals.push({
+                      concept_title: targetConceptTitle,
+                      diagram_title: data.title || targetConceptTitle,
+                      svg: data.svg,
+                      diagram_svg: data.svg,
+                      what_to_make: data.what_to_make || explicitWhat || '',
+                      what_to_explain: data.what_to_explain || '',
+                      why_needed: data.why_needed || '',
+                      visual_type: data.visual_type || 'diagram',
+                      interactive_math_formula: data.interactive_math_formula || '',
+                      refined_by_tier2: true,
+                      tier2_refined_at: data.tier2_refined_at || new Date().toISOString(),
+                    })
                   }
-                } else {
-                  console.warn('[Classroom] Live diagram generation returned empty SVG. Clearing skeleton.')
-                  chalkboardRef.current?.clearDiagramSkeleton?.(targetConceptTitle)
                 }
-              })
-              .catch((err) => {
-                clearTimeout(genTimer)
-                setGeneratingDiagramTitle(null)
-                chalkboardRef.current?.clearDiagramSkeleton?.(targetConceptTitle)
-                const reasonText = err instanceof Error ? err.message : String(err)
-                console.warn('[Classroom] Live diagram generation failed:', reasonText)
-              })
+                return {
+                  status: 'ok',
+                  title: data.title || targetConceptTitle,
+                  svg: data.svg,
+                  cacheHit: Boolean(data.cacheHit),
+                  cacheSource: data.cacheSource,
+                  whatToExplain: data.what_to_explain || data.caption || explicitCaption || '',
+                }
+              }
+
+              console.warn('[Classroom] Live diagram generation returned empty SVG. Clearing skeleton.')
+              await chalkboardRef.current?.clearDiagramSkeleton?.(targetConceptTitle)
+              return { status: 'failed', reason: 'Diagram service returned empty SVG.' }
+            } catch (err) {
+              clearTimeout(genTimer)
+              setGeneratingDiagramTitle(null)
+              await chalkboardRef.current?.clearDiagramSkeleton?.(targetConceptTitle)
+              const reasonText = err instanceof Error ? err.message : String(err)
+              console.warn('[Classroom] Live diagram generation failed:', reasonText)
+              return { status: 'failed', reason: reasonText }
+            }
           }
 
           if (action === 'set_color' || action === 'chalk_color') {
@@ -6989,7 +7008,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               return chalkboardRef.current?.drawImage?.(imgUrl, imgTitle, imgCaption, allowAdditionalImg) || { status: 'ok' }
             } else {
               // Render crisp, vector-cached realistic SVG illustration directly when no static textbook BOOK FIGURE URL is supplied
-              executeLiveDiagramGeneration(imgTitle, imgCaption, imgCaption || imgTitle, undefined, imgTitle)
+              return executeLiveDiagramGeneration(imgTitle, imgCaption, imgCaption || imgTitle, undefined, imgTitle)
             }
           }
           else if (
@@ -7047,7 +7066,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             // If valid SVG markup was explicitly supplied, draw immediately
             if (explicitSvg && explicitSvg.toLowerCase().includes('<svg')) {
               chalkboardRef.current?.drawSvgDiagram?.(queryTitle, explicitSvg, explicitCaption)
-              return
+              return { status: 'ok', title: queryTitle }
             }
 
             const hasDetailedWhat = Boolean(explicitWhat && explicitWhat.trim().length >= 8)
@@ -7078,17 +7097,22 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 matched.svg || matched.diagram_svg,
                 explicitCaption || matched.diagram_title || matched.concept_title
               )
-              return
+              return {
+                status: 'ok',
+                title: matched.diagram_title || matched.concept_title || queryTitle,
+                cacheHit: true,
+                whatToExplain: matched.what_to_explain || explicitCaption || '',
+              }
             }
 
             // Check default module SVG only if topic matches capsule title and no custom scenario was asked
             if (!hasDetailedWhat && !hasQuestionScenario && moduleDefaultSvg && activeModule?.title?.toLowerCase().includes(qLower)) {
               chalkboardRef.current?.drawSvgDiagram?.(queryTitle, moduleDefaultSvg, explicitCaption || queryTitle)
-              return
+              return { status: 'ok', title: queryTitle, cacheHit: true }
             }
 
             // 2. Vector-Cached Realistic SVG Generator (/api/diagram/generate)
-            executeLiveDiagramGeneration(
+            return executeLiveDiagramGeneration(
               targetConceptTitle,
               explicitCaption,
               explicitWhat,

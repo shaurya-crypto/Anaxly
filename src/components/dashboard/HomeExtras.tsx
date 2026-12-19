@@ -21,7 +21,8 @@ import {
   getCrashCourseDayByDate,
 } from '@/lib/schedule/crashCourseSchedule'
 import { ToolsHubView } from './tools/ToolsHubView'
-import { evaluateCrashDayUnlock, hasUnlimitedCurriculumAccess, isMainCourseLaunched, ProgramEntitlementSummary, todayIST } from '@/lib/programAccess'
+import { evaluateCrashDayUnlock, hasUnlimitedCurriculumAccess, isCurriculumExplicitlyUnlocked, isMainCourseLaunched, ProgramEntitlementSummary, todayIST } from '@/lib/programAccess'
+import { getSubjectTone, SCHOLASTIC_TONES } from '@/lib/scholasticTones'
 
 export interface HomeExtrasProps {
   userId: string
@@ -107,6 +108,14 @@ export function HomeExtras({
     }
   }
 
+  const moduleCurrMap = React.useMemo(() => {
+    const map = new Map<string, string>()
+    for (const c of candidates) {
+      if (c.moduleId && c.curriculumId) map.set(c.moduleId, c.curriculumId)
+    }
+    return map
+  }, [candidates])
+
   const hasUnlimitedAccess = hasUnlimitedCurriculumAccess(entitlement)
   const mainLaunched = isMainCourseLaunched() || hasUnlimitedAccess
 
@@ -146,7 +155,10 @@ export function HomeExtras({
                   todayIso: today,
                   unlockAllCrashDays: Boolean(entitlement?.unlockAllCrashDays),
                 })
-                const isLocked = !unlock.unlocked
+                const explicitChapterOk = Boolean(
+                  t.moduleId && isCurriculumExplicitlyUnlocked(entitlement, moduleCurrMap.get(t.moduleId))
+                )
+                const isLocked = !explicitChapterOk && !unlock.unlocked
                 return (
                   <li key={t.id} className="flex items-center gap-3 py-3">
                     <button
@@ -175,15 +187,24 @@ export function HomeExtras({
                       {t.start}–{endTime(t.start, t.durationMin)}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p
-                        className={`truncate text-sm font-medium ${
-                          t.done ? 'text-ink-muted line-through' : 'text-ink-primary'
-                        }`}
-                      >
-                        {t.title}
-                      </p>
+                      <div className="flex min-w-0 items-center gap-2">
+                        <p
+                          className={`truncate text-sm font-medium ${
+                            t.done ? 'text-ink-muted line-through' : 'text-ink-primary'
+                          }`}
+                        >
+                          {t.title}
+                        </p>
+                        {t.subject && (
+                          <span
+                            className={`hidden shrink-0 items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold sm:inline-flex ${getSubjectTone(t.subject).chip}`}
+                          >
+                            {t.subject}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-xs text-ink-muted sm:hidden tabular-nums">
-                        {t.start}–{endTime(t.start, t.durationMin)} · {KIND_META[t.kind].label}
+                        {t.start}–{endTime(t.start, t.durationMin)} · {t.subject || KIND_META[t.kind].label}
                       </p>
                     </div>
                     {t.kind === 'lesson' ? (
@@ -192,7 +213,7 @@ export function HomeExtras({
                           <span aria-hidden="true" className="material-symbols-outlined text-xs">lock</span>
                           <span>{unlock.reason === 'crash_before_date' ? 'Coming soon' : 'Crash Course'}</span>
                         </span>
-                      ) : !t.id.startsWith('cc-') && t.moduleId && !mainLaunched ? (
+                      ) : !t.id.startsWith('cc-') && t.moduleId && !mainLaunched && !explicitChapterOk ? (
                         <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border-subtle bg-canvas-soft/80 px-2.5 py-1 text-[11px] font-medium text-ink-muted backdrop-blur-xs">
                           Coming soon
                         </span>
@@ -255,12 +276,14 @@ export function HomeExtras({
                   <button
                     type="button"
                     onClick={onOpenQuiz}
-                    className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-left text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                    className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-left text-sm font-medium text-ink-primary transition-colors hover:border-[var(--tone-cobalt-border)] hover:bg-[var(--tone-cobalt-soft)]/45 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                   >
                     <span className="truncate pr-2">
                       Chapter quiz{activeModuleTitle ? `: ${activeModuleTitle.split(':')[0]}` : ''}
                     </span>
-                    <span aria-hidden="true" className="material-symbols-outlined text-base text-secondary">quiz</span>
+                    <span aria-hidden="true" className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${SCHOLASTIC_TONES.cobalt.iconBox}`}>
+                      <span className="material-symbols-outlined text-base">quiz</span>
+                    </span>
                   </button>
                 ) : (
                   <div
@@ -285,10 +308,12 @@ export function HomeExtras({
                       ? `/dashboard/${userId}/class/${activeModuleId}?mode=review`
                       : `/dashboard/${userId}/class?mode=review`
                   }
-                  className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                  className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-[var(--tone-sage-border)] hover:bg-[var(--tone-sage-soft)]/45 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                 >
                   <span>5-min flash review</span>
-                  <span aria-hidden="true" className="material-symbols-outlined text-base text-primary">history_edu</span>
+                  <span aria-hidden="true" className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${SCHOLASTIC_TONES.sage.iconBox}`}>
+                    <span className="material-symbols-outlined text-base">history_edu</span>
+                  </span>
                 </Link>
               ) : (
                 <div
@@ -306,10 +331,12 @@ export function HomeExtras({
               <Link
                 href={`/dashboard/${userId}/practice`}
                 onClick={handlePracticeNav}
-                className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-[var(--tone-amber-border)] hover:bg-[var(--tone-amber-soft)]/45 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
               >
                 <span>Weekly tests &amp; tools</span>
-                <span aria-hidden="true" className="material-symbols-outlined text-base text-ink-muted">arrow_forward</span>
+                <span aria-hidden="true" className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${SCHOLASTIC_TONES.amber.iconBox}`}>
+                  <span className="material-symbols-outlined text-base">arrow_forward</span>
+                </span>
               </Link>
             </div>
           </div>

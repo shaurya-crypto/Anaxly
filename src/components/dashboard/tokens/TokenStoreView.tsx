@@ -17,6 +17,7 @@ import {
 } from '@/lib/tokens/tokenPricing'
 import { loadRazorpayScript } from '@/lib/tokens/razorpayClient'
 import { fetchClientCached, invalidateClientCache, peekClientCache } from '@/lib/cache/clientApiCache'
+import { SCHOLASTIC_TONES } from '@/lib/scholasticTones'
 
 export interface TokenTransactionItem {
   id: string
@@ -352,18 +353,19 @@ export function TokenStoreView({
           title={<span id="token-packs-heading">Study token packs</span>}
         />
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {DASHBOARD_TOKEN_PACKS.map((pack) => {
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {DASHBOARD_TOKEN_PACKS.map((pack, packIdx) => {
             const isRecommended = recommendedPack.id === pack.id
             const isBusy = busyPackId === pack.id
+            const packTone = packIdx === 0 ? 'sage' : packIdx === 1 ? 'cobalt' : packIdx === 2 ? 'amber' : 'plum'
+            const borderHighlight =
+              pack.popular || isRecommended
+                ? 'border-primary ring-2 ring-primary/15 border-t-2 border-t-primary'
+                : `border-border-subtle ${SCHOLASTIC_TONES[packTone].topRule} hover:border-border-strong`
             return (
               <article
                 key={pack.id}
-                className={`relative flex flex-col justify-between rounded-2xl border bg-surface p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_2px_rgba(31,56,82,0.04)] transition-[border-color,box-shadow] duration-150 ${
-                  pack.popular || isRecommended
-                    ? 'border-primary ring-2 ring-primary/15'
-                    : 'border-border-subtle hover:border-border-strong'
-                }`}
+                className={`relative flex flex-col justify-between rounded-2xl border bg-surface p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_2px_rgba(31,56,82,0.04)] transition-[border-color,box-shadow] duration-150 ${borderHighlight}`}
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-2">
@@ -371,7 +373,7 @@ export function TokenStoreView({
                       <h4 className="font-editorial text-xl text-ink-primary">{pack.name}</h4>
                     </div>
                     {(pack.savingsBadge || pack.popular) && (
-                      <span className="shrink-0 rounded-md bg-accent-warm-soft px-2 py-0.5 text-xs font-semibold text-accent-warm-hover">
+                      <span className="shrink-0 rounded-md border border-[var(--tone-amber-border)] bg-[var(--tone-amber-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--tone-amber-ink)]">
                         {pack.savingsBadge || 'Popular'}
                       </span>
                     )}

@@ -118,6 +118,39 @@ const config = {
           muted: "var(--ink-muted, #757B76)",
           hairline: "var(--ink-hairline, #A2A7A3)",
         },
+        tone: {
+          navy: {
+            bg: "var(--tone-navy-bg, #162E45)",
+            soft: "var(--tone-navy-soft, #EAF1F7)",
+            border: "var(--tone-navy-border, #BFD3E6)",
+            ink: "var(--tone-navy-ink, #162E45)",
+          },
+          cobalt: {
+            soft: "var(--tone-cobalt-soft, #ECF3FA)",
+            border: "var(--tone-cobalt-border, #C2D8EE)",
+            ink: "var(--tone-cobalt-ink, #1D4E78)",
+          },
+          sage: {
+            soft: "var(--tone-sage-soft, #EAF4EE)",
+            border: "var(--tone-sage-border, #BDDCCB)",
+            ink: "var(--tone-sage-ink, #21573B)",
+          },
+          amber: {
+            soft: "var(--tone-amber-soft, #FCF4E4)",
+            border: "var(--tone-amber-border, #EAD2A2)",
+            ink: "var(--tone-amber-ink, #8A520F)",
+          },
+          plum: {
+            soft: "var(--tone-plum-soft, #F7EEF2)",
+            border: "var(--tone-plum-border, #E2C6D3)",
+            ink: "var(--tone-plum-ink, #6E2B4B)",
+          },
+          teal: {
+            soft: "var(--tone-teal-soft, #E8F5F3)",
+            border: "var(--tone-teal-border, #B3DDD6)",
+            ink: "var(--tone-teal-ink, #115E59)",
+          },
+        },
         coral: {
           DEFAULT: "var(--accent-warm, #255D88)",
           hover: "var(--accent-warm-hover, #1C486B)",

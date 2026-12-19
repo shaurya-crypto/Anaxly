@@ -16,6 +16,14 @@ import {
 import { SectionHeader } from '../primitives'
 import { getToolTokenPricing } from '@/lib/tokens/tokenPricing'
 import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
+import { SCHOLASTIC_TONES, type ScholasticToneKey } from '@/lib/scholasticTones'
+
+function toolCategoryTone(category: ToolCategory): ScholasticToneKey {
+  if (category === 'exam') return 'plum'
+  if (category === 'revision') return 'sage'
+  if (category === 'visual') return 'cobalt'
+  return 'amber'
+}
 
 interface ToolsHubViewProps {
   userId: string
@@ -269,6 +277,8 @@ function ToolCard({
     ? 'Coming soon'
     : `Open ${tool.shortLabel.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}`
 
+  const catTone = SCHOLASTIC_TONES[toolCategoryTone(tool.category)]
+
   const cardInner = (
     <>
       {/* Artwork Frame */}
@@ -299,16 +309,18 @@ function ToolCard({
           {/* Meta row sits under the artwork so labels never fight busy illustrations */}
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
             <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">
-                {tool.icon}
+              <span className={`inline-flex h-6 w-6 items-center justify-center rounded-md border ${catTone.iconBox}`}>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm">
+                  {tool.icon}
+                </span>
               </span>
               <span className="tabular-nums">{isComingSoon ? tool.metaLabel : tool.slug === 'mock-test' ? 'Full board pattern' : tool.metaLabel}</span>
             </span>
             <span
-              className={`rounded-md px-2 py-0.5 tabular-nums ${
+              className={`rounded-md border px-2 py-0.5 tabular-nums ${
                 isComingSoon
-                  ? 'border border-border-subtle bg-canvas-soft text-ink-muted'
-                  : 'bg-canvas-soft text-ink-secondary'
+                  ? 'border-border-subtle bg-canvas-soft text-ink-muted'
+                  : catTone.chip
               }`}
             >
               {tokenLabel}

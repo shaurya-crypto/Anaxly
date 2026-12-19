@@ -23,6 +23,7 @@ export interface ProgramEntitlementSummary {
   mainPlan?: string | null
   unlockAllCrashDays?: boolean
   unlimitedAccess?: boolean
+  unlockedCurriculumIds?: string[]
   testUnlockAll?: boolean
 }
 
@@ -34,6 +35,16 @@ export interface ModuleAccessResult {
   dayNumber?: number
   isFreeDay1?: boolean
   message: string
+}
+
+export function isCurriculumExplicitlyUnlocked(
+  entitlement?: ProgramEntitlementSummary | null,
+  curriculumId?: string | null
+): boolean {
+  if (!curriculumId || !Array.isArray(entitlement?.unlockedCurriculumIds)) {
+    return false
+  }
+  return entitlement.unlockedCurriculumIds.includes(curriculumId)
 }
 
 export function hasUnlimitedCurriculumAccess(
@@ -249,6 +260,16 @@ export function evaluateModuleClassAccess(opts: {
   const curr = opts.curriculum || (Array.isArray(opts.module?.curriculums) ? opts.module.curriculums[0] : opts.module?.curriculums)
   const courseMode = getCurriculumCourseMode(curr, opts.module)
   const todayIso = opts.todayIso || todayIST()
+  const targetCurriculumId = curr?.id || opts.module?.curriculum_id || null
+
+  if (isCurriculumExplicitlyUnlocked(opts.entitlement, targetCurriculumId)) {
+    return {
+      allowed: true,
+      reason: 'ok',
+      courseMode,
+      message: 'Chapter unlocked for your account.',
+    }
+  }
 
   if (courseMode === 'full_syllabus') {
     if (!mainLaunched) {

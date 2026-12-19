@@ -112,17 +112,22 @@ export function computeImagePlacement(params: {
   const minClearY = Math.max(titleBottomY + 22, 102)
 
   // Always keep images inline below existing notes/content (never docked to the right side)
-  // and clear the bottom of every non-title element so visuals never overlap prior content.
+  // and clear the bottom of every non-title, non-skeleton element so visuals never overlap prior content.
   let maxElementClearY = minClearY
   for (const el of existingElements || []) {
     if (!el || el.isDeleted) continue
-    if (el.customData?.isRough === true || el.customData?.isTitle === true || el.id?.startsWith('header_')) {
+    if (
+      el.customData?.isRough === true ||
+      el.customData?.isTitle === true ||
+      el.customData?.isDiagramSkeleton === true ||
+      el.id?.startsWith('header_')
+    ) {
       continue
     }
     if (typeof el.y !== 'number') continue
     const elBottom = Number(el.y) + estimateElementHeight(el)
-    if (elBottom + 18 > maxElementClearY) {
-      maxElementClearY = elBottom + 18
+    if (elBottom + 20 > maxElementClearY) {
+      maxElementClearY = elBottom + 20
     }
   }
 

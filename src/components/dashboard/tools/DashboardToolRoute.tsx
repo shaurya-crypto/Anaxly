@@ -13,7 +13,7 @@ import {
 } from '@/lib/cache/dataCache'
 import { getFastServerUser } from '@/lib/auth/serverAuth'
 import { resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
-import { getCurriculumCourseMode, hasUnlimitedCurriculumAccess, isMainCourseLaunched } from '@/lib/programAccess'
+import { getCurriculumCourseMode, hasUnlimitedCurriculumAccess, isCurriculumExplicitlyUnlocked, isMainCourseLaunched } from '@/lib/programAccess'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
 import { doesSubjectMatchStream, inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
@@ -89,6 +89,7 @@ export async function DashboardToolRoute({
       : null)
 
   const hasUnlimitedAccess = hasUnlimitedCurriculumAccess(entitlement, profile)
+  const hasExplicitChapterUnlocks = Boolean(entitlement?.unlockedCurriculumIds?.length)
   const mainLaunched = isMainCourseLaunched() || hasUnlimitedAccess
   const streamFiltered = (rawCurriculums || []).filter((c: any) =>
     doesSubjectMatchStream(c?.category, studentStream, profile?.class_level)
@@ -101,6 +102,7 @@ export async function DashboardToolRoute({
   )
   const crashCurrs = streamFiltered.filter((c: any) => {
     if (getCurriculumCourseMode(c) === 'crash_course') return true
+    if (isCurriculumExplicitlyUnlocked(entitlement, c?.id)) return true
     const catLower = String(c?.category || '').toLowerCase()
     return Boolean(studentStream && catLower && !crashCategoriesSet.has(catLower))
   })
@@ -169,7 +171,7 @@ export async function DashboardToolRoute({
       initialTokenBalance={wallet.balance}
       chapterOptions={chapterOptions}
       initialQuery={normalizedQuery}
-      mainUnlocked={mainLaunched}
+      mainUnlocked={mainLaunched || hasExplicitChapterUnlocks}
       unlockComingSoon={hasUnlimitedAccess}
     />
   )

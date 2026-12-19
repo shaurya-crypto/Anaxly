@@ -22,7 +22,7 @@ import {
 } from "@/lib/cache/dataCache";
 import { getFastServerUser } from "@/lib/auth/serverAuth";
 import { getWaitlistEntitlementForEmail } from "@/lib/waitlistEntitlement";
-import { getCurriculumCourseMode, hasUnlimitedCurriculumAccess, isMainCourseLaunched } from "@/lib/programAccess";
+import { getCurriculumCourseMode, hasUnlimitedCurriculumAccess, isCurriculumExplicitlyUnlocked, isMainCourseLaunched } from "@/lib/programAccess";
 import { ensureAndGetUserWallet } from "@/lib/tokens/serverTokenWallet";
 import { doesSubjectMatchStream, inferStreamFromSubjects, isSeniorSecondaryClass } from "@/lib/streams";
 
@@ -299,6 +299,7 @@ export async function DashboardRoute({
     unlimitedAccess: Boolean(
       waitlistEntitlement.unlimitedAccess || waitlistEntitlement.unlockAllCrashDays || profileUnlimited
     ),
+    unlockedCurriculumIds: waitlistEntitlement.unlockedCurriculumIds || [],
     testUnlockAll: false,
   };
 
@@ -311,6 +312,9 @@ export async function DashboardRoute({
       .filter(Boolean)
   );
   const playableFilter = (curr: any) => {
+    if (isCurriculumExplicitlyUnlocked(resolvedEntitlement, curr?.id)) {
+      return true;
+    }
     if (!doesSubjectMatchStream(curr?.category, studentStream, profile?.class_level)) {
       return false;
     }

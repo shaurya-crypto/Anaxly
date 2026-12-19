@@ -34,12 +34,13 @@
   pointer-events: none !important;
 }
 
-/* Clean Whiteboard Container Styling with Archival Paper Texture */
+/* Clean Studio Chalkboard Container Styling (Grid-Free Matte Surface) */
 .whiteboard-container {
-  background-color: var(--canvas-base, #FAF8F4) !important;
-  background-image: url('https://cdn.anaxly.in/landing_images/bg.jpg') !important;
-  background-repeat: repeat !important;
-  background-size: 1000px auto !important;
+  background-color: #F7F4EC !important;
+  background-image: url('/images/chalkboard-bg.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
 }
 
 .whiteboard-container .excalidraw,

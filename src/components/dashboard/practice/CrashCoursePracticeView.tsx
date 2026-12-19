@@ -13,6 +13,7 @@ import {
   listPersistedToolArtifacts,
 } from '@/lib/tools/toolsCatalog'
 import type { ProgramEntitlementSummary } from '@/lib/programAccess'
+import { getSubjectTone } from '@/lib/scholasticTones'
 import {
   fetchClientCached,
   invalidateClientCache,
@@ -82,17 +83,7 @@ const TOOL_PRACTICE_SLUGS: CanonicalToolSlug[] = [
 ]
 
 function subjectToneClasses(subject?: string | null): string {
-  const s = (subject || '').toLowerCase()
-  if (s.includes('chem')) {
-    return 'border-[var(--tone-plum-border)] bg-[var(--tone-plum-soft)] text-[var(--tone-plum-ink)]'
-  }
-  if (s.includes('bio') || s.includes('sci')) {
-    return 'border-[var(--tone-sage-border)] bg-[var(--tone-sage-soft)] text-[var(--tone-sage-ink)]'
-  }
-  if (s.includes('econ') || s.includes('acc') || s.includes('bus') || s.includes('comm')) {
-    return 'border-[var(--tone-amber-border)] bg-[var(--tone-amber-soft)] text-[var(--tone-amber-ink)]'
-  }
-  return 'border-[var(--tone-cobalt-border)] bg-[var(--tone-cobalt-soft)] text-[var(--tone-cobalt-ink)]'
+  return getSubjectTone(subject).chip
 }
 
 function toolToneStyle(slug: CanonicalToolSlug): { badge: string; shell: string; label: string } {

@@ -89,6 +89,12 @@
     --tone-plum-border: #E2C6D3;
     --tone-plum-ink: #6E2B4B;
 
+    --tone-teal-soft: #E8F5F3;
+    --tone-teal-border: #B3DDD6;
+    --tone-teal-ink: #115E59;
+
+    color-scheme: light;
+
     --chalkboard-felt: #13211B;
     --chalkboard-border: #233930;
     --chalkboard-header: #0F1A15;
@@ -160,6 +166,24 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Windows Forced Colors (High Contrast) fallbacks */
+@media (forced-colors: active) {
+  :root {
+    --tone-navy-border: CanvasText;
+    --tone-cobalt-border: CanvasText;
+    --tone-sage-border: CanvasText;
+    --tone-amber-border: CanvasText;
+    --tone-plum-border: CanvasText;
+    --tone-teal-border: CanvasText;
+    --border-subtle: CanvasText;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }
 

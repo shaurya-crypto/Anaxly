@@ -182,22 +182,22 @@ export function StreakRewardsCard({
                 key={tier.id}
                 className={`rounded-xl border px-3 py-2.5 text-left transition-colors ${
                   isCurrent
-                    ? 'border-primary bg-accent-primary-soft/60 ring-1 ring-primary'
+                    ? 'border-[var(--tone-cobalt-border)] bg-[var(--tone-cobalt-soft)]/70 ring-1 ring-[var(--tone-cobalt-ink)]'
                     : isReached
-                      ? 'border-border-subtle bg-canvas-soft/80'
+                      ? 'border-[var(--tone-sage-border)] bg-[var(--tone-sage-soft)]/45'
                       : 'border-border-subtle bg-surface'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-xs font-semibold text-ink-primary">{tier.label}</span>
                   {(isReached || (isCurrent && state.claimedToday)) && (
-                    <span aria-hidden="true" className="material-symbols-outlined text-sm text-accent-sage">
+                    <span aria-hidden="true" className="material-symbols-outlined text-sm text-[var(--tone-sage-ink)]">
                       check_circle
                     </span>
                   )}
                 </div>
                 {tier.tokens > 0 ? (
-                  <p className="mt-1 text-xs font-medium text-primary tabular-nums">
+                  <p className="mt-1 text-xs font-medium text-[var(--tone-amber-ink)] tabular-nums">
                     +{tier.tokens} {tier.tokens === 1 ? 'token' : 'tokens'}/day
                   </p>
                 ) : (

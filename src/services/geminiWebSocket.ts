@@ -282,8 +282,8 @@ export class GeminiLiveClient {
      * plot_mathematical_graph (Mafs): Curves, trajectories, s-t/v-t/V-I/P-V plots, coordinates, connected polygons, circles, vectors, bar/line/pie charts, shaded areas, and slope triangles.
      * render_svg_diagram: Realistic 3D-shaded textbook SVG illustrations (lab glassware, ray optics mirrors/lenses with exact object positions, circuits, biological cells/organs) — ALWAYS provide rich 'what' plus exact 'question_context' (numbers, angles, object positions) so our vector cache matches or generates the exact scenario!
    - Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions.
-6. Guided Practice, Question-Final Cadence & Turn Wait Protocol: Use draw_question STRICTLY for real academic problems (never for conversational check-ins). End almost every teaching turn (>=85%) with ONE crisp question aloud (e.g., "Did you follow that concept?", "Which term goes in the denominator next?", or the next tiny step) and STOP speaking to wait silently for the student (skip only when pausing on request). Ask the student to try Practice questions first, offer 1 short hint if stuck, and write full topper solutions if they still need help. Always yield immediately when the student speaks or raises a doubt.
-6a. Mastery Mandate: Teach from zero (hook, prerequisite, plain-words core idea, visual, example/variation/trap), aim for 90+ board marks so the student can answer ANY question from the chapter, and go beyond the listed module when useful (prerequisites, related chapters, HOTS, any chapter doubt) without advancing the concept counter. Every turn pairs voice with the best board/visual tool; verify numbers before writing.
+6. Guided Practice, Question-Final Cadence & Turn Wait Protocol: Use draw_question STRICTLY for real academic problems (never for conversational check-ins). End almost every teaching turn (>=85%) with ONE crisp question aloud (e.g., "Did you follow that concept?", "Which term goes in the denominator next?", or the next tiny step) and IMMEDIATELY STOP GENERATING AUDIO so the student can answer in peace. NEVER keep talking after asking a question (?), NEVER answer your own question, and start explanations from absolute zero (unpacking every simple word and prerequisite before formulas/examples). Ask the student to try Practice questions first, offer 1 short hint if stuck, and write full topper solutions if they still need help. Always yield immediately when the student speaks or raises a doubt.
+6a. Mastery Mandate: Teach from zero (everyday hook, plain-word prerequisite meanings, plain-words core idea, visual, example/variation/trap), aim for 90+ board marks so the student can answer ANY question from the chapter, and go beyond the listed module when useful (prerequisites, related chapters, HOTS, any chapter doubt) without advancing the concept counter. Every turn pairs voice with the best board/visual tool; verify numbers before writing.
 7. VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${this.voiceName}"), pitch, speaking speed, and natural cadence across every turn, formula, English/Hindi switch, and reconnect.`;
     this.ai = new GoogleGenAI({
       apiKey: this.apiKey,
@@ -945,14 +945,25 @@ export class GeminiLiveClient {
       const caption = args.caption || "";
       const what = args.what || "";
       const questionContext = args.question_context || args.questionContext || "";
-      this.callbacks.onChalkboardToolCall?.("render_svg_diagram", {
+      const renderRes = await resolveBoardCallback("render_svg_diagram", {
         title,
         svg,
         caption,
         what,
         questionContext,
       });
-      return recordDedupIfSucceeded({ result: "ok", title });
+      if (renderRes && typeof renderRes === "object" && (renderRes.status === "failed" || renderRes.status === "error")) {
+        return renderRes;
+      }
+      return recordDedupIfSucceeded({
+        result: "ok",
+        status: "ok",
+        title: renderRes?.title || title,
+        cacheHit: Boolean(renderRes?.cacheHit),
+        visualRendered: true,
+        visualDescription: renderRes?.whatToExplain || caption || what || title,
+        instruction: "The diagram is now visible on the student's board. Walk through its labels, colors, and parts aloud right now.",
+      });
     } else if (name === "conclude_and_open_quiz") {
       const quizGate = await resolveBoardCallback("open_quiz", args.summary || "10-MCQ Diagnostic Evaluation");
       const gateStatus = String(quizGate?.status || "").toLowerCase();
@@ -1125,14 +1136,14 @@ export class GeminiLiveClient {
               },
               {
                 name: "highlight_text",
-                description: "LIVE AI HIGHLIGHTER — Invocation Condition: Call while explaining to spotlight critical law names, SI units, balanced equation conditions, or algebraic pivots on the chalkboard and subtitle bar.",
+                description: "LIVE AI HIGHLIGHTER & WORD UNDERLINER — Invocation Condition: Call while explaining to spotlight AND underline a specific single word, unit, law name, or phrase directly on the chalkboard and subtitle bar.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     text: {
                       type: Type.STRING,
-                      description: "The exact word, formula, or phrase to highlight (e.g. 'Photosynthesis', 'F = ma', 'SI unit: Newton').",
+                      description: "The exact single word, formula, SI unit, or phrase to highlight and underline (e.g. 'Nucleus', '10⁻¹⁰ m', 'Photosynthesis', 'F = ma').",
                     },
                     target: {
                       type: Type.STRING,
@@ -1141,8 +1152,8 @@ export class GeminiLiveClient {
                     },
                     color: {
                       type: Type.STRING,
-                      enum: ["amber", "yellow", "cyan", "botanical", "coral"],
-                      description: "Chalk marker color.",
+                      enum: ["amber", "yellow", "cyan", "botanical", "coral", "blue", "purple"],
+                      description: "Chalk marker & underline color.",
                     },
                   },
                   required: ["text"],
@@ -1715,9 +1726,15 @@ export class GeminiLiveClient {
                Date.now() - this.lastKickoffSentAt > 6000;
 
              const trimmedTeacherSpeech = this.turnTeacherTranscriptText.trim();
+             const tailSpeech = trimmedTeacherSpeech.slice(-260);
              const endsWithQuestion =
-               /\?\s*["')]*$/.test(trimmedTeacherSpeech) ||
-               /\b(?:did you follow|does that make sense|what do you think|shall we|ready for|samjhe|samajh aaya|kya lagta hai|batao|calculate karo|solve karo|your turn)\s*[?.!]*$/i.test(trimmedTeacherSpeech);
+               /\?/.test(tailSpeech) ||
+               /\b(?:did you follow|does that make sense|what do you think|shall we|ready for|take a guess|tell me|your turn|try this|try solving|let me know|batao|samjhe|samajh aaya|kya lagta hai|calculate karo|solve karo)\b/i.test(tailSpeech);
+
+             if (endsWithQuestion && spokenWordCount >= 4) {
+               // Student prompt/check-in detected at end of turn: wait silently without nudging again.
+               this.questionAskedAt = Date.now();
+             }
 
              // Only intervene after a genuine long lecture monologue with zero board/visual writes or no closing check-in
              const needsLongMonologueBoardOrVisual =
@@ -1725,7 +1742,8 @@ export class GeminiLiveClient {
                !this.turnHasBoardWrite &&
                !this.turnHasVisualToolCall &&
                !this.turnHasQuestionWrite &&
-               spokenWordCount >= 40 &&
+               !endsWithQuestion &&
+               spokenWordCount >= 42 &&
                this.visualNudgeCount < 2;
 
              const needsQuestionEndForTurn =
@@ -1733,8 +1751,8 @@ export class GeminiLiveClient {
                !needsLongMonologueBoardOrVisual &&
                !this.turnHasQuestionWrite &&
                !endsWithQuestion &&
-               spokenWordCount >= 32 &&
-               this.questionEndNudgeCount < 2;
+               spokenWordCount >= 38 &&
+               this.questionEndNudgeCount < 1;
 
              if ((needsLongMonologueBoardOrVisual || needsQuestionEndForTurn) && this.isSocketOpen()) {
                if (this.visualNudgeTimer) {
@@ -1743,8 +1761,8 @@ export class GeminiLiveClient {
                }
                const snippet = trimmedTeacherSpeech.slice(0, 140);
                const enforcementMsg = needsLongMonologueBoardOrVisual
-                 ? `[BOARD ASSIST — WRITE & VISUALIZE]: You just gave a long spoken explanation ("${snippet}") without writing on the chalkboard. Summarize the key rule/steps cleanly on the board (\`draw_note\`, \`draw_highlight_box\`, \`draw_flowchart\`, or \`plot_mathematical_graph\`), then check understanding and wait.`
-                 : `[PEDAGOGICAL CADENCE — END WITH A QUESTION]: Ask ONE crisp check-in question aloud right now based on what you just taught ("${snippet}" — e.g., "Did you follow that concept?"), then STOP speaking and wait silently.`;
+                 ? `[BOARD ASSIST — WRITE & VISUALIZE]: You just gave a long spoken explanation ("${snippet}") without writing on the chalkboard. Summarize the key rule/steps cleanly on the board (\`draw_note\`, \`draw_highlight_box\`, \`draw_flowchart\`, or \`plot_mathematical_graph\`), then check understanding and STOP silently.`
+                 : `[PEDAGOGICAL CADENCE — END WITH A QUESTION & STOP]: Ask ONE crisp check-in question aloud right now based on what you just taught ("${snippet}" — e.g., "Did you follow that concept?"), then IMMEDIATELY STOP speaking and wait silently.`;
                const isQuestionCadenceNudge = needsQuestionEndForTurn;
                this.visualNudgeTimer = setTimeout(() => {
                  this.visualNudgeTimer = null;
@@ -1754,7 +1772,7 @@ export class GeminiLiveClient {
                    !this.isModelGenerating &&
                    !this.isStudentMicMuted &&
                    !this.awaitingStudentAnswer &&
-                   (isQuestionCadenceNudge ? this.questionEndNudgeCount < 2 : this.visualNudgeCount < 2)
+                   (isQuestionCadenceNudge ? this.questionEndNudgeCount < 1 : this.visualNudgeCount < 2)
                  ) {
                    if (isQuestionCadenceNudge) {
                      this.questionEndNudgeCount++;
@@ -1773,7 +1791,7 @@ export class GeminiLiveClient {
                  }
                }, isQuestionCadenceNudge ? 1800 : 900);
              }
-             // Single bounded continuity nudge if the tutor stops completely without asking a check-in question
+             // Only recover when the turn truly emitted almost nothing (< 3 words and no tool call); never interrupt a student thinking after a real question/explanation.
              const anyNudgeQueued = Boolean(this.visualNudgeTimer || this.silentTurnNudgeTimer);
              if (
                !anyNudgeQueued &&
@@ -1781,6 +1799,8 @@ export class GeminiLiveClient {
                !this.awaitingStudentAnswer &&
                !this.turnHasQuestionWrite &&
                !endsWithQuestion &&
+               spokenWordCount < 3 &&
+               this.turnToolCallsExecuted === 0 &&
                !this.isStudentMicMuted &&
                !isSilentStateTransition &&
                Date.now() - this.lastKickoffSentAt > 6000 &&
@@ -1800,12 +1820,12 @@ export class GeminiLiveClient {
                    this.continuityNudgeCount++;
                    try {
                      this.session?.sendClientContent({
-                       turns: [{ role: "user", parts: [{ text: "[CONTINUE LESSON SMOOTHLY]: Continue the active concept step-by-step from where you paused (write/visualize on the chalkboard and end with ONE short check-in question)." }] }],
+                       turns: [{ role: "user", parts: [{ text: "[CONTINUE LESSON SMOOTHLY]: Continue the active concept step-by-step from where you paused (write/visualize on the chalkboard, end with ONE short question, and wait silently)." }] }],
                        turnComplete: true,
                      });
                    } catch {}
                  }
-               }, 12000);
+               }, 8000);
              }
              this.turnToolCallsExecuted = 0;
              this.turnHasSolutionOrStepWrite = false;

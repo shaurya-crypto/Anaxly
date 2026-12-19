@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useState } from 'react'
 import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
+import { SCHOLASTIC_TONES, type ScholasticToneKey } from '@/lib/scholasticTones'
 
 type Mode = 'weekly' | 'all'
 
@@ -119,26 +120,31 @@ export function LeaderboardView() {
     .map((d, i) => `${(i * step).toFixed(1)},${(H / 2 - (d.netDelta / maxAbs) * (H / 2 - 12)).toFixed(1)}`)
     .join(' ')
 
+  const stats: Array<{ label: string; value: string | number; hint: string; tone: ScholasticToneKey }> = [
+    { label: 'Your rank', value: `#${me.rank}`, hint: data.standing.prevRank ? `${data.standing.behindPrev} FP behind #${data.standing.prevRank} · ${data.cohortLabel}` : `Top of ${data.cohortLabel}`, tone: 'cobalt' },
+    { label: 'Focus Points', value: me.focusPoints, hint: `${data.standing.todayNetDelta >= 0 ? '+' : ''}${data.standing.todayNetDelta} today · ${me.weeklyFocusPoints} this week`, tone: 'sage' },
+    { label: 'Tutor rating', value: me.avgTutorRating != null ? `${me.avgTutorRating.toFixed(1)}/10` : '--', hint: `${me.tutorRatingsCount} sessions rated`, tone: 'teal' },
+    { label: 'Streak', value: `${me.streakDays}d`, hint: 'Consecutive study days', tone: 'amber' },
+  ]
+
   return (
     <div className="space-y-6">
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Your standing">
-        {[
-          { label: 'Your rank', value: `#${me.rank}`, hint: data.standing.prevRank ? `${data.standing.behindPrev} FP behind #${data.standing.prevRank} · ${data.cohortLabel}` : `Top of ${data.cohortLabel}` },
-          { label: 'Focus Points', value: me.focusPoints, hint: `${data.standing.todayNetDelta >= 0 ? '+' : ''}${data.standing.todayNetDelta} today · ${me.weeklyFocusPoints} this week` },
-          { label: 'Tutor rating', value: me.avgTutorRating != null ? `${me.avgTutorRating.toFixed(1)}/10` : '--', hint: `${me.tutorRatingsCount} sessions rated` },
-          { label: 'Streak', value: `${me.streakDays}d`, hint: 'Consecutive study days' },
-        ].map((s) => (
-          <div key={s.label} className="rounded-2xl border border-border-subtle bg-surface p-4">
-            <p className="text-xs text-ink-muted">{s.label}</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-ink-primary">{s.value}</p>
-            <p className="mt-0.5 text-xs text-ink-muted">{s.hint}</p>
-          </div>
-        ))}
+        {stats.map((s) => {
+          const t = SCHOLASTIC_TONES[s.tone]
+          return (
+            <div key={s.label} className={`rounded-2xl border bg-surface p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] ${t.cardBorder} ${t.topRule}`}>
+              <p className="text-xs font-medium text-ink-muted">{s.label}</p>
+              <p className={`mt-1 text-2xl font-semibold tabular-nums ${t.ink}`}>{s.value}</p>
+              <p className="mt-0.5 text-xs text-ink-secondary">{s.hint}</p>
+            </div>
+          )
+        })}
       </section>
 
       {me.activeRecoveryQuest && (
-        <div className="rounded-2xl border border-border-subtle bg-canvas-soft p-4 text-sm text-ink-primary">
-          Recovery Quest: finish {me.activeRecoveryQuest.subject} ({me.activeRecoveryQuest.chapterLabel}) within 48 hours and score 75% or more to earn +{me.activeRecoveryQuest.bonusPoints} Focus Points.
+        <div className="rounded-2xl border border-[var(--tone-amber-border)] bg-[var(--tone-amber-soft)]/55 p-4 text-sm text-ink-primary">
+          <span className="font-semibold text-[var(--tone-amber-ink)]">Recovery Quest:</span> finish {me.activeRecoveryQuest.subject} ({me.activeRecoveryQuest.chapterLabel}) within 48 hours and score 75% or more to earn +{me.activeRecoveryQuest.bonusPoints} Focus Points.
         </div>
       )}
 
@@ -181,15 +187,29 @@ export function LeaderboardView() {
               </tr>
             </thead>
             <tbody>
-              {leaderboard.map((r) => (
-                <tr key={r.rank} className={r.isMe ? 'is-me' : undefined}>
-                  <td data-label="Rank" className="tabular-nums">#{r.rank}</td>
+              {leaderboard.map((r) => {
+                const rankChip =
+                  r.rank === 1
+                    ? SCHOLASTIC_TONES.amber.chip
+                    : r.rank === 2
+                    ? SCHOLASTIC_TONES.cobalt.chip
+                    : r.rank === 3
+                    ? SCHOLASTIC_TONES.plum.chip
+                    : 'border-border-subtle bg-canvas-soft text-ink-secondary'
+                return (
+                <tr key={r.rank} className={r.isMe ? 'is-me bg-[var(--tone-cobalt-soft)]/55' : undefined}>
+                  <td data-label="Rank" className="tabular-nums">
+                    <span className={`inline-flex min-w-8 items-center justify-center rounded-md border px-2 py-0.5 text-xs font-semibold ${rankChip}`}>
+                      #{r.rank}
+                    </span>
+                  </td>
                   <th scope="row" data-label="Student">{r.displayName}{r.isMe ? ' (you)' : ''}</th>
-                  <td data-label={mode === 'weekly' ? 'Week' : 'Points'} className="tabular-nums">{mode === 'weekly' ? r.weeklyFocusPoints : r.focusPoints}</td>
+                  <td data-label={mode === 'weekly' ? 'Week' : 'Points'} className="tabular-nums font-medium">{mode === 'weekly' ? r.weeklyFocusPoints : r.focusPoints}</td>
                   <td data-label="Rating" className="tabular-nums">{r.avgTutorRating != null ? r.avgTutorRating.toFixed(1) : '--'}</td>
                   <td data-label="Streak" className="tabular-nums">{r.streakDays}d</td>
                 </tr>
-              ))}
+                )
+              })}
               {leaderboard.length === 0 && (
                 <tr><td colSpan={5} className="text-ink-muted">No classmates ranked yet.</td></tr>
               )}
@@ -202,11 +222,25 @@ export function LeaderboardView() {
         <section className="rounded-2xl border border-border-subtle bg-surface p-5" aria-labelledby={`${uid}-traj`}>
           <h2 id={`${uid}-traj`} className="text-sm font-semibold text-ink-primary">Last 7 days</h2>
           <svg viewBox={`0 0 ${W} ${H + 18}`} className="mt-3 h-auto w-full" role="img" aria-label="Daily net Focus Points over the last seven days">
-            <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="currentColor" className="text-border-subtle" />
-            <polyline fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" className="text-primary" points={points} />
-            {series7d.map((d, i) => (
-              <text key={d.istDate} x={i * step} y={H + 14} textAnchor={i === 0 ? 'start' : i === series7d.length - 1 ? 'end' : 'middle'} className="fill-current text-ink-muted" fontSize="11">{d.label}</text>
-            ))}
+            <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="var(--border-subtle)" strokeDasharray="3 3" />
+            <polyline fill="none" stroke="var(--tone-cobalt-ink)" strokeWidth="2.5" strokeLinejoin="round" points={points} />
+            {series7d.map((d, i) => {
+              const cx = i * step
+              const cy = H / 2 - (d.netDelta / maxAbs) * (H / 2 - 12)
+              return (
+                <g key={d.istDate}>
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r="3.2"
+                    fill={d.netDelta >= 0 ? 'var(--tone-sage-ink)' : 'var(--destructive)'}
+                    stroke="#FFFFFF"
+                    strokeWidth="1.2"
+                  />
+                  <text x={cx} y={H + 14} textAnchor={i === 0 ? 'start' : i === series7d.length - 1 ? 'end' : 'middle'} className="fill-current text-ink-muted" fontSize="11">{d.label}</text>
+                </g>
+              )
+            })}
           </svg>
         </section>
 
@@ -215,8 +249,11 @@ export function LeaderboardView() {
           <ul className="mt-3 space-y-3">
             {data.recentRemarks.length === 0 && <li className="text-sm text-ink-muted">Remarks appear after you finish a class.</li>}
             {data.recentRemarks.slice(0, 4).map((r: any) => (
-              <li key={r.id} className="text-sm text-ink-primary">
-                <span className="font-medium tabular-nums">{r.tutor_rating}/10</span> {r.tutor_remark}
+              <li key={r.id} className="text-sm text-ink-primary flex items-start gap-2">
+                <span className="shrink-0 rounded-md border border-[var(--tone-sage-border)] bg-[var(--tone-sage-soft)] px-2 py-0.5 text-xs font-semibold tabular-nums text-[var(--tone-sage-ink)]">
+                  {r.tutor_rating}/10
+                </span>
+                <span>{r.tutor_remark}</span>
               </li>
             ))}
           </ul>

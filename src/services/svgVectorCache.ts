@@ -65,6 +65,53 @@ function normText(val?: string | null): string {
     .trim()
 }
 
+const DIAGRAM_FILLER_TOKENS = new Set([
+  'diagram', 'schematic', 'illustration', 'image', 'picture', 'chart', 'figure',
+  'visual', 'experiment', 'model', 'setup', 'structure', 'showing', 'show', 'give',
+  'me', 'for', 'of', 'the', 'a', 'an', 'in', 'on', 'with', 'and', 'to', 'vs', 'versus',
+  'educational', 'scientific', 'textbook', 'realistic',
+])
+
+export function extractNormalizedDiagramWords(raw?: string | null): string[] {
+  const expanded = String(raw || '')
+    .replace(/α/g, ' alpha ')
+    .replace(/β/g, ' beta ')
+    .replace(/γ/g, ' gamma ')
+    .replace(/δ/gi, ' delta ')
+    .replace(/θ/gi, ' theta ')
+    .replace(/λ/gi, ' lambda ')
+    .replace(/μ/g, ' mu ')
+    .replace(/π/gi, ' pi ')
+    .replace(/ω/gi, ' omega ')
+    .replace(/\ba-particle/gi, 'alpha particle')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+  if (!expanded) return []
+  return Array.from(
+    new Set(
+      expanded
+        .split(/\s+/)
+        .filter((w) => w.length >= 2 && !DIAGRAM_FILLER_TOKENS.has(w))
+    )
+  )
+}
+
+export function computeTitleKeywordScore(queryText?: string | null, candidateText?: string | null): number {
+  const qTokens = extractNormalizedDiagramWords(queryText)
+  const cTokens = extractNormalizedDiagramWords(candidateText)
+  if (qTokens.length === 0 || cTokens.length === 0) return 0
+  const cSet = new Set(cTokens)
+  let matches = 0
+  for (const t of qTokens) {
+    if (cSet.has(t)) matches++
+  }
+  if (matches === 0) return 0
+  const minCoverage = matches / Math.min(qTokens.length, cTokens.length)
+  const jaccard = matches / new Set([...qTokens, ...cTokens]).size
+  return Math.max(jaccard, minCoverage * 0.92)
+}
+
 export function normalizeClassLevel(val?: string | null): string {
   const raw = String(val || '').trim()
   if (!raw) return ''
@@ -359,38 +406,58 @@ export async function findMatchingSvgInVectorDb(
     console.warn('[SvgVectorCache] Exact hash lookup warning:', err instanceof Error ? err.message : err)
   }
 
-  // Gate 1b: Core situation match across different triggerQuestion/conceptName phrasings without needing a DB migration
+  // Gate 1b: Normalized Title & Scenario Match across rephrased prompts ("a-particle" / "α-Particle", "Experiment" / "Schematic")
   const normClassForExact = normalizeClassLevel(input.classLevel)
   const normSubjForExact = normalizeSubject(input.subject)
-  if (normClassForExact && normSubjForExact && input.title.trim()) {
+  if (input.title.trim()) {
     try {
-      const escapedTitle = input.title.trim().replace(/[%_\\]/g, '\\$&')
-      const { data: titleCandidates } = await supabase
+      let queryBuilder = supabase
         .from('svg_diagrams')
         .select(
           'id, module_id, module_name, class_level, subject, topic, concept_name, concept_index, diagram_title, what_is_shown, trigger_question, what_to_explain, numeric_tokens, canonical_hash, svg_markup, model_used, hit_count'
         )
-        .eq('class_level', normClassForExact)
-        .eq('subject', normSubjForExact)
-        .ilike('diagram_title', escapedTitle)
-        .order('hit_count', { ascending: false })
-        .limit(5)
+      if (normClassForExact) queryBuilder = queryBuilder.eq('class_level', normClassForExact)
+      if (normSubjForExact) queryBuilder = queryBuilder.eq('subject', normSubjForExact)
 
-      if (Array.isArray(titleCandidates)) {
-        const targetWhat = normText(input.whatIsShown)
-        const matched = titleCandidates.find(
-          (row) =>
-            Boolean(row?.svg_markup) &&
-            normText(row.what_is_shown) === targetWhat &&
-            areSituationTokensCompatible(queryTokens, row.numeric_tokens)
-        )
-        if (matched) {
-          await Promise.resolve(supabase.rpc('increment_svg_diagram_hit', { diagram_id: matched.id })).catch(() => {})
+      const { data: subjCandidates } = await queryBuilder
+        .order('hit_count', { ascending: false })
+        .limit(40)
+
+      if (Array.isArray(subjCandidates) && subjCandidates.length > 0) {
+        const queryLabelCombined = `${input.title} ${input.triggerQuestion || ''}`.trim()
+        const queryWordsCount = extractNormalizedDiagramWords(input.title).length
+        let bestRow: CachedSvgDiagramRow | null = null
+        let bestScore = 0
+
+        for (const row of subjCandidates as CachedSvgDiagramRow[]) {
+          if (!row?.svg_markup) continue
+          if (!areSituationTokensCompatible(queryTokens, row.numeric_tokens)) continue
+
+          const titleScore = computeTitleKeywordScore(input.title, row.diagram_title)
+          const conceptScore = computeTitleKeywordScore(queryLabelCombined, `${row.diagram_title} ${row.concept_name}`)
+          const combinedScore = Math.max(titleScore, conceptScore)
+          const exactWhatMatch =
+            Boolean(normText(input.whatIsShown)) &&
+            normText(row.what_is_shown) === normText(input.whatIsShown)
+
+          const qualifies =
+            exactWhatMatch ||
+            (queryWordsCount >= 2 && combinedScore >= 0.72) ||
+            (normText(row.diagram_title) === normText(input.title))
+
+          if (qualifies && combinedScore > bestScore) {
+            bestScore = combinedScore
+            bestRow = row
+          }
+        }
+
+        if (bestRow) {
+          await Promise.resolve(supabase.rpc('increment_svg_diagram_hit', { diagram_id: bestRow.id })).catch(() => {})
           return {
             hit: true,
             matchType: 'exact_hash',
-            similarity: 1.0,
-            row: matched as CachedSvgDiagramRow,
+            similarity: Math.min(0.99, Math.max(0.95, bestScore)),
+            row: bestRow,
             embedding: null,
             canonicalHash,
             queryTokens,
@@ -424,8 +491,8 @@ export async function findMatchingSvgInVectorDb(
       query_embedding: vectorLiteral,
       filter_class_level: normClass || null,
       filter_subject: normSubj || null,
-      match_threshold: 0.90,
-      match_count: 6,
+      match_threshold: 0.78,
+      match_count: 10,
     })
 
     if (rpcErr || !Array.isArray(candidates) || candidates.length === 0) {
@@ -447,8 +514,15 @@ export async function findMatchingSvgInVectorDb(
       const sameConcept =
         Boolean(qConcept && cConcept) &&
         (qConcept === cConcept || qConcept.includes(cConcept) || cConcept.includes(qConcept))
+      const titleOverlap = computeTitleKeywordScore(
+        `${input.title} ${input.conceptName || ''}`,
+        `${row.diagram_title} ${row.concept_name}`
+      )
 
-      const semanticPass = similarity >= 0.965 || (sameConcept && similarity >= 0.91)
+      const semanticPass =
+        similarity >= 0.94 ||
+        (sameConcept && similarity >= 0.85) ||
+        (titleOverlap >= 0.6 && similarity >= 0.79)
       if (!semanticPass) {
         lastRejected = `similarity_${similarity.toFixed(3)}_below_threshold`
         continue
@@ -462,7 +536,7 @@ export async function findMatchingSvgInVectorDb(
       await Promise.resolve(supabase.rpc('increment_svg_diagram_hit', { diagram_id: row.id })).catch(() => {})
       return {
         hit: true,
-        matchType: similarity >= 0.965 ? 'vector_global' : 'vector_same_concept',
+        matchType: similarity >= 0.94 ? 'vector_global' : 'vector_same_concept',
         similarity,
         row,
         embedding,
