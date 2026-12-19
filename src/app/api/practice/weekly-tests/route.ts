@@ -60,7 +60,7 @@ export async function GET(req: NextRequest) {
   const cohortStream = normalizeCohortStream(classLevel, inferredStream)
   const today = todayIST()
 
-  const scheduledDays = getScheduledWeeklyTestDays(classLevel, cohortStream, enrolledSubjects)
+  const scheduledDays = getScheduledWeeklyTestDays(classLevel, cohortStream)
   const unlockAllDays = hasUnlimitedCurriculumAccess(entitlement, profile)
   const unlockedDays = unlockAllDays ? scheduledDays : scheduledDays.filter((d) => d.date <= today)
   const upcomingDay = unlockAllDays ? null : scheduledDays.find((d) => d.date > today) || null
@@ -68,7 +68,7 @@ export async function GET(req: NextRequest) {
   const ensureKey = req.nextUrl.searchParams.get('ensureKey')?.trim() || ''
   if (ensureKey) {
     const matchDay = unlockedDays.find((d) => {
-      const info = getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber, enrolledSubjects)
+      const info = getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber)
       return info?.examKey === ensureKey
     })
     if (matchDay) {
@@ -76,7 +76,6 @@ export async function GET(req: NextRequest) {
         classLevel,
         stream: cohortStream,
         dayNumber: matchDay.dayNumber,
-        enrolledSubjects,
       })
       invalidateUserWeeklyTestsCache(user.id)
     }
@@ -84,7 +83,7 @@ export async function GET(req: NextRequest) {
 
   const buildResponsePayload = async () => {
     const unlockedInfos = unlockedDays
-      .map((d) => getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber, enrolledSubjects))
+      .map((d) => getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber))
       .filter((x): x is NonNullable<typeof x> => Boolean(x))
 
     const admin = createAdminClient()

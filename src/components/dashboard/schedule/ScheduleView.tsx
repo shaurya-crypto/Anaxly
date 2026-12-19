@@ -55,8 +55,10 @@ import {
 
 export interface ScheduleChapter {
   moduleId: string
+  curriculumId?: string
   title: string
   subject?: string
+  category?: string
   chapterTitle?: string
   orderIndex?: number
   completed?: boolean
@@ -165,7 +167,10 @@ export function ScheduleView({
     const autoSynced = syncCompletedModulesIntoSchedule(withCrashCourse, completedSet, today)
     const finalState = autoSynced || withCrashCourse
 
-    if (finalState.tasks.length !== reconciled.tasks.length || autoSynced) {
+    const taskSig = (list: ScheduleTask[]) =>
+      list.map((t) => `${t.id}|${t.date}|${t.moduleId || ''}|${t.done ? 1 : 0}|${t.title}`).join(';')
+
+    if (taskSig(finalState.tasks) !== taskSig(reconciled.tasks) || Boolean(autoSynced)) {
       const saved = saveSchedule(userId, finalState)
       setState(saved)
     } else {

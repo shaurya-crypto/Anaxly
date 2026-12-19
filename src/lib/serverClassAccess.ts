@@ -144,12 +144,14 @@ export async function checkServerModuleAccess(
         const c = currById.get(m.curriculum_id)
         return {
           moduleId: m.id,
+          curriculumId: c?.id,
           title: m.title,
           category: c?.category || '',
           subject: `${c?.category || ''} ${c?.title || ''}`.trim() || m.subject || curr?.category || curr?.title || '',
           chapterTitle: c?.title || curr?.title || '',
           orderIndex: m.order_index,
           completed: false,
+          courseMode: 'crash_course' as const,
         }
       })
     }

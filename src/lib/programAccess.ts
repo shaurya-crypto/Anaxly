@@ -207,11 +207,7 @@ export function resolveCrashScheduleForModule(opts: {
 
   const days = getCrashCourseDays(opts.classLevel, effectiveStream)
 
-  if (explicitDate) {
-    const matchedDay = days.find((d) => d.date === explicitDate)
-    if (matchedDay) return { dayNumber: matchedDay.dayNumber, date: matchedDay.date }
-  }
-
+  // Authoritative schedule-day lookup first so ScheduleView and server/client access gates always agree
   if (opts.candidates.length > 0) {
     for (const day of days) {
       if (day.type !== 'class') continue
@@ -222,6 +218,11 @@ export function resolveCrashScheduleForModule(opts: {
         }
       }
     }
+  }
+
+  if (explicitDate) {
+    const matchedDay = days.find((d) => d.date === explicitDate)
+    if (matchedDay) return { dayNumber: matchedDay.dayNumber, date: matchedDay.date }
   }
 
   return null

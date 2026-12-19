@@ -128,8 +128,8 @@ export default async function ExamPaperPage({
   const cohortStream = normalizeCohortStream(classLevel, stream)
 
   const crashDay =
-    findCrashTestDayByExamKey(examKey, classLevel, cohortStream, enrolledSubjects) ||
-    getCrashCourseDays(classLevel, cohortStream, enrolledSubjects).find((d) =>
+    findCrashTestDayByExamKey(examKey, classLevel, cohortStream) ||
+    getCrashCourseDays(classLevel, cohortStream).find((d) =>
       d.type === 'sunday_practice' || d.type === 'mock'
     )
   const dayNumber = crashDay?.dayNumber ?? (() => {

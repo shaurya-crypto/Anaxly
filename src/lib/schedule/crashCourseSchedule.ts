@@ -20,12 +20,14 @@ export interface CrashCourseDaySpec {
 
 export interface ModuleCandidate {
   moduleId: string
+  curriculumId?: string
   title: string
   subject?: string
   category?: string
   chapterTitle?: string
   completed?: boolean
   orderIndex?: number
+  courseMode?: 'full_syllabus' | 'crash_course'
 }
 
 function cs(subject: string, chapterLabel: string, sessionLabel?: string): CrashCourseSessionSpec {
@@ -1056,6 +1058,15 @@ function normalizeWords(s: string): string[] {
     .filter((w) => w.length > 2 && !['the', 'and', 'for', 'session', 'part', 'class', 'chapter'].includes(w))
 }
 
+function extractSpecChapterNum(raw: string): number | null {
+  const m = String(raw || '').match(/\b(?:ch(?:apter)?\.?\s*|unit\s*)0?(\d+)\b/i)
+  return m ? Number(m[1]) : null
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 export function matchModuleForCrashSession(
   spec: CrashCourseSessionSpec,
   candidates: ModuleCandidate[]
@@ -1063,8 +1074,7 @@ export function matchModuleForCrashSession(
   if (!candidates.length) return null
   const specSubjKey = canonicalScheduleSubject(spec.subject)
   const specWords = normalizeWords(spec.chapterLabel)
-  const chNumMatch = spec.chapterLabel.match(/ch\.?\s*(\d+)/i)
-  const chNum = chNumMatch ? Number(chNumMatch[1]) : null
+  const chNum = extractSpecChapterNum(spec.chapterLabel)
 
   const sessionIdxMatch = spec.sessionLabel?.match(/session\s*(\d+)/i)
   const sessionIdx = sessionIdxMatch ? Number(sessionIdxMatch[1]) : 1
@@ -1089,33 +1099,60 @@ export function matchModuleForCrashSession(
   })
 
   if (subjectFiltered.length === 0) return null
-  const pool = subjectFiltered
 
-  // Score candidates by exact chapter number + title token overlap
-  let bestScore = -1
-  let matchingGroup: ModuleCandidate[] = []
+  // Prefer crash_course modules whenever available for this subject so full_syllabus modules never hijack session order
+  const crashCandidates = subjectFiltered.filter((c) => c.courseMode === 'crash_course')
+  const pool = crashCandidates.length > 0 ? crashCandidates : subjectFiltered
 
+  // Group candidates by single curriculum/chapter before scoring so modules from different chapters never mix
+  const byChapter = new Map<string, ModuleCandidate[]>()
   for (const cand of pool) {
-    const chapterHay = `${cand.chapterTitle || ''} ${cand.category || cand.subject || ''}`.trim().toLowerCase()
-    const fullHay = `${chapterHay} ${cand.title || ''}`.toLowerCase()
-    const hay = chapterHay || fullHay
-    let score = 0
+    const chKey = String(cand.curriculumId || cand.chapterTitle || cand.subject || cand.moduleId)
+    const arr = byChapter.get(chKey)
+    if (arr) arr.push(cand)
+    else byChapter.set(chKey, [cand])
+  }
+
+  let bestScore = -1
+  let winningGroup: ModuleCandidate[] = []
+
+  for (const group of byChapter.values()) {
+    const rep = group[0]
+    const chapterHay = `${rep.chapterTitle || ''} ${rep.category || rep.subject || ''}`.trim().toLowerCase()
+    const hay = chapterHay || `${rep.title || ''}`.toLowerCase()
+    const candChNum = extractSpecChapterNum(rep.chapterTitle || rep.subject || '')
+
+    // Hard guard: never let Chapter 9 match Chapter 8 (e.g. "Atomic" vs "Atom")
+    if (chNum !== null && candChNum !== null && candChNum !== chNum) {
+      continue
+    }
+
+    let wordHits = 0
     for (const w of specWords) {
-      if (hay.includes(w)) score += 3
+      if (new RegExp(`\\b${escapeRegExp(w)}\\b`, 'i').test(hay)) {
+        wordHits++
+      }
     }
-    if (chNum !== null && new RegExp(`\\b(ch|chapter)\\s*0?${chNum}\\b`, 'i').test(hay)) {
-      score += 10
+
+    const chNumMatched = chNum !== null && candChNum === chNum
+    const minWordHits = specWords.length >= 2 ? 2 : 1
+    if (!chNumMatched && wordHits < minWordHits) {
+      continue
     }
+
+    const score =
+      (chNumMatched ? 20 : 0) +
+      wordHits * 4 +
+      (rep.courseMode === 'crash_course' ? 2 : 0)
+
     if (score > bestScore) {
       bestScore = score
-      matchingGroup = [cand]
-    } else if (score === bestScore && score > 0) {
-      matchingGroup.push(cand)
+      winningGroup = group
     }
   }
 
-  if (matchingGroup.length > 0 && bestScore > 0) {
-    const orderedGroup = [...matchingGroup].sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0))
+  if (winningGroup.length > 0 && bestScore > 0) {
+    const orderedGroup = [...winningGroup].sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0))
     const idx = Math.min(orderedGroup.length - 1, Math.max(0, sessionIdx - 1))
     return orderedGroup[idx].moduleId
   }

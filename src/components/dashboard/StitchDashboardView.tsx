@@ -416,12 +416,14 @@ export function StitchDashboardView({
         .sort((a, b) => a.order_index - b.order_index)
         .map((m) => ({
           moduleId: m.id,
+          curriculumId: c.id,
           title: m.title,
           category: c.category || '',
           subject: `${c.category || ''} ${c.title || ''}`.trim(),
           chapterTitle: c.title,
           orderIndex: m.order_index,
           completed: doneSet.has(m.id),
+          courseMode: getCurriculumCourseMode(c, m),
         }))
     )
   }, [crashCourseCurriculums, modules, progressRecords])
@@ -606,9 +608,10 @@ export function StitchDashboardView({
     return () => clearTimeout(timer)
   }, [router, user.id, activeModule?.id])
 
-  // Stable memoized chapter list for ScheduleView (supports both Crash Course and Main Syllabus timetable)
+  // Stable memoized chapter list for ScheduleView & Practice (uses ALL available playable curriculums so
+  // un-enrolled chapters like Ch 8–14 never fall back onto wrong enrolled chapters)
   const scheduleChapters = useMemo(() => {
-    const sourceCurriculums = (enrolledCurriculums.length > 0 ? enrolledCurriculums : allAvailableCurriculums).filter(
+    const sourceCurriculums = allAvailableCurriculums.filter(
       (c) => mainLaunched || getCurriculumCourseMode(c) === 'crash_course'
     )
     const doneSet = new Set(
@@ -620,6 +623,7 @@ export function StitchDashboardView({
         .sort((a, b) => a.order_index - b.order_index)
         .map((m) => ({
           moduleId: m.id,
+          curriculumId: c.id,
           title: m.title,
           category: c.category || '',
           subject: c.title,
@@ -629,7 +633,7 @@ export function StitchDashboardView({
           courseMode: getCurriculumCourseMode(c, m),
         }))
     )
-  }, [enrolledCurriculums, allAvailableCurriculums, modules, progressRecords, mainLaunched])
+  }, [allAvailableCurriculums, modules, progressRecords, mainLaunched])
 
   // Current active subject in syllabus view
   const activeSyllabusCategory =
@@ -837,12 +841,12 @@ export function StitchDashboardView({
     () =>
       Array.from(
         new Set(
-          (enrolledCurriculums || [])
+          (allAvailableCurriculums.length > 0 ? allAvailableCurriculums : enrolledCurriculums || [])
             .map((c) => (c?.category || '').trim())
             .filter(Boolean)
         )
       ),
-    [enrolledCurriculums]
+    [allAvailableCurriculums, enrolledCurriculums]
   )
   const [crashScheduleState, setCrashScheduleState] = useState(() => {
     const base = getInitialScheduleSnapshot(user.id, studyPlan, studyPlan?.target_exam_date || null)
