@@ -90,6 +90,24 @@ export function isWaitOrMoreTimeRequest(txt: string): boolean {
   return waitPatterns.some((p) => p.test(clean));
 }
 
+export function isStudentRedoRequest(txt: string): boolean {
+  const clean = (txt || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[.,!?:;()[\]{}]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!clean) return false;
+  const redoPatterns = [
+    /\b(?:re[-\s]?give|re[-\s]?ask|give\s+(?:me\s+)?(?:the\s+|that\s+|a\s+|this\s+)?question\s+again|ask\s+(?:me\s+)?(?:the\s+|that\s+|this\s+)?question\s+again|question\s+(?:phir\s*se|dobara)\s*(?:do|batao|pucho|dikhao|likho)|ek\s+aur\s+question)\b/i,
+    /\b(?:re[-\s]?write|write\s+(?:it|that|this|everything|(?:the\s+)?(?:note|notes|formula|equation|step|steps|solution|answer|law|theorem|definition))?\s+again|(?:phir\s*se|dobara)\s*likh(?:o|na|iye|do)?)\b/i,
+    /\b(?:re[-\s]?draw|re[-\s]?plot|re[-\s]?sketch|(?:draw|plot|sketch|make|show)\s+(?:it|that|this|(?:the\s+)?(?:diagram|figure|flowchart|graph|chart|table|image|picture|svg))?\s+again|(?:phir\s*se|dobara)\s*(?:banao|draw\s*karo|dikhao))\b/i,
+    /\b(?:re[-\s]?defin(?:e|it(?:e|ion))|defin(?:e|ition)\s+(?:it|that|this|\w+(?:\s+\w+)?)?\s+again|(?:tell|say|write|state)\s+(?:the\s+)?(?:definition|law|theorem|meaning)\s+again|definition\s+(?:phir\s*se|dobara)|(?:phir\s*se|dobara)\s*define)\b/i,
+    /\b(?:give|show)\s+(?:me\s+)?(?:the\s+|that\s+|a\s+)?(?:question|image|diagram|flowchart|graph|table|definition|example|numerical)\s+again\b/i,
+  ];
+  return redoPatterns.some((p) => p.test(clean));
+}
+
 export function isBoardOrGraphAdjustmentRequest(txt: string): boolean {
   const clean = (txt || '')
     .toLowerCase()
@@ -98,6 +116,7 @@ export function isBoardOrGraphAdjustmentRequest(txt: string): boolean {
     .replace(/\s+/g, ' ')
     .trim();
   if (!clean) return false;
+  if (isStudentRedoRequest(clean)) return false;
   // Requests asking only to adjust/improve/plot the graph, diagram, zoom, or textbook viewer
   // without submitting an answer or asking the tutor to solve the problem.
   const solveAsk = /\b(?:solve|answer|explain\s+how|tell\s+me\s+(?:the\s+)?answer|you\s+do\s+it|give\s+(?:me\s+)?hint)\b/i.test(clean);
@@ -204,6 +223,7 @@ export class GeminiLiveClient {
   private kickoffDispatchTimer: ReturnType<typeof setTimeout> | null = null;
   private lastKickoffSentAt: number = 0;
   private lastAudioEmittedAt: number = 0;
+  private studentRedoUntil: number = 0;
 
   constructor(
     authTokenOrApiKey: string,
@@ -604,9 +624,11 @@ export class GeminiLiveClient {
     const rawContentText = typeof args === 'string'
       ? args
       : String(args?.content ?? args?.text ?? args?.answer ?? args?.step ?? '');
+    const isRedoActive = Date.now() <= this.studentRedoUntil;
 
     if (effectiveAction === 'draw_question' || effectiveAction === 'question' || effectiveAction === 'draw_exam_question' || effectiveAction === 'exam_question') {
       if (
+        !isRedoActive &&
         this.awaitingStudentAnswer &&
         (effectiveAction === 'draw_exam_question' || effectiveAction === 'exam_question')
       ) {
@@ -617,39 +639,8 @@ export class GeminiLiveClient {
           reason: "STOP! Wait for the student to answer the current question before posting another question.",
         };
       }
-      if (this.enforceTeachBeforeQuestion && !this.studentRequestedPractice) {
-        const hasVisual = this.conceptVisualToolsUsed.length > 0;
-        const hasRuleOrFormula = this.conceptRuleOrLawWritten;
-        const isQuantitativeQuestion =
-          /\d/.test(rawContentText) ||
-          /\b(?:calculate|find\s+(?:the\s+)?(?:distance|midpoint|slope|area|volume|perimeter|value|roots?|zeroes?|speed|velocity|acceleration|force|work|power|energy|current|voltage|resistance|focal|image|height|ratio|probability|mean|median|mode|angle|sum|term)|solve|evaluate|compute|determine|derive|prove|simplify|factori[sz]e|graph|plot)\b/i.test(
-            rawContentText
-          );
-        const hasWorkedExample = this.conceptWorkedExampleCount >= 1 || this.conceptStepWriteCount >= 2;
-        const needsWorkedExampleHere = isQuantitativeQuestion && !hasWorkedExample;
-        if (!hasVisual || !hasRuleOrFormula || needsWorkedExampleHere) {
-          const missingParts: string[] = [];
-          if (!hasRuleOrFormula) {
-            missingParts.push("explain the core idea/formula/rule simply on the board (`draw_highlight_box`, `draw_note`, or `draw_step`)");
-          }
-          if (!hasVisual) {
-            missingParts.push("show and walk through a live visual (`plot_mathematical_graph`, Mermaid `draw_flowchart`, `draw_table`, or `render_svg_diagram`)");
-          }
-          if (needsWorkedExampleHere) {
-            missingParts.push("solve Worked Example #1 completely (`draw_numerical` or step-by-step `draw_step`s)");
-          }
-          console.warn(`[GeminiLive] Pedagogical Teach-First Gate blocked premature ${effectiveAction} (missing: ${missingParts.join('; ')})`);
-          return {
-            result: "blocked",
-            status: "blocked_teach_before_question",
-            reason:
-              `STOP! Do NOT ask this practice question yet because the foundation has not been taught on the board. Missing: ${missingParts.join(' AND ')}. ` +
-              "Follow the 5-Layer Ladder naturally (Hook -> Prerequisite -> Core Idea/Formula -> Visual Proof -> Worked Example #1 for numericals), check understanding, and THEN pose draw_question.",
-          };
-        }
-      }
       // Prevent posing the exact question that was already solved in draw_numerical earlier in this turn
-      if (this.solvedProblemsInTurn.length > 0 && rawContentText.trim()) {
+      if (!isRedoActive && this.solvedProblemsInTurn.length > 0 && rawContentText.trim()) {
         const genericQuestionStopWords = new Set([
           'find', 'calculate', 'determine', 'compute', 'evaluate', 'prove', 'show', 'verify',
           'what', 'which', 'when', 'where', 'between', 'distance', 'point', 'points',
@@ -684,7 +675,7 @@ export class GeminiLiveClient {
       this.awaitingStudentAnswer = true;
       this.questionAskedAt = Date.now();
       this.turnHasQuestionWrite = true;
-    } else if (this.awaitingStudentAnswer) {
+    } else if (this.awaitingStudentAnswer && !isRedoActive) {
       const isPrematureSelfSolve =
         [
           'draw_title', 'title',
@@ -695,14 +686,13 @@ export class GeminiLiveClient {
           'draw_flowchart', 'flowchart',
           'draw_answer_verdict', 'answer_verdict', 'verdict',
           'draw_numerical', 'numerical', 'worked_example', 'solve',
-          'concept_completed', 'concept_done', 'next_concept', 'advance_concept', 'conclude_and_open_quiz',
         ].includes(effectiveAction);
       if (isPrematureSelfSolve) {
         console.warn(`[GeminiLive] Answer Gate blocked premature ${effectiveAction} while awaiting student response (muted=${this.isStudentMicMuted}).`);
         return {
           result: "blocked",
           status: "blocked_waiting_for_student",
-          reason: "Wait for the student to attempt the active problem on the board before solving or advancing.",
+          reason: "Wait for the student to attempt the active problem on the board before solving.",
         };
       }
     }
@@ -730,7 +720,8 @@ export class GeminiLiveClient {
     const callSignature = `${name}:${argKey}`;
     const now = Date.now();
     const lastTime = this.lastExecutedToolCalls.get(callSignature);
-    if (!isReadOnlyBoardInspector && lastTime && (now - lastTime) < 2500) {
+    const dedupWindowMs = isRedoActive ? 800 : 2500;
+    if (!isReadOnlyBoardInspector && lastTime && (now - lastTime) < dedupWindowMs) {
       return { result: "ok", deduplicated: true };
     }
 
@@ -1546,12 +1537,25 @@ export class GeminiLiveClient {
                console.log(`[GeminiLive] Ignored echo/filler user ASR while awaiting student answer: "${userSpoken}"`);
                return;
              }
-             if (!isWaitOrMoreTimeRequest(userSpoken) && !isBoardOrGraphAdjustmentRequest(userSpoken)) {
+             if (isStudentRedoRequest(userSpoken)) {
+               this.studentRedoUntil = Date.now() + 25000;
+               this.awaitingStudentAnswer = false;
+               this.awaitingStudentAck = false;
+               this.solvedProblemsInTurn = [];
+             } else if (!isWaitOrMoreTimeRequest(userSpoken) && !isBoardOrGraphAdjustmentRequest(userSpoken)) {
                this.awaitingStudentAnswer = false;
                this.awaitingStudentAck = false;
                this.solvedProblemsInTurn = [];
                this.visualNudgeCount = 0;
                this.questionEndNudgeCount = 0;
+             }
+             if (
+               this.turnTeacherTranscriptText &&
+               /\b(?:(?:can|could|shall|should)\s+(?:we|i)\s+(?:now\s+)?(?:move|go|proceed|head|shift|switch)\s+(?:on\s+)?to\b|would\s+you\s+like\s+to\s+move|move\s+(?:on\s+)?to\s+(?:the\s+)?next\s*(?:concept|topic|page)|ready\s+(?:for|to\s+move)\b.*\bnext\b|ready\s+to\s+move\s+on|aage\s*(?:badh(?:e|en)|chal(?:e|en)))\b/i.test(
+                 this.turnTeacherTranscriptText
+               )
+             ) {
+               this.pedagogicalStateManager.markTutorOfferedAdvance(true);
              }
              this.pedagogicalStateManager.handleUserCommand(userSpoken);
              if (/\b(?:ask\s+me\s+(?:a\s+)?question|give\s+me\s+(?:a\s+)?(?:question|problem|practice)|test\s+me|quiz\s+me|question\s+pucho|sawal\s+pucho|ready\s+(?:for|to\s+try)\s+(?:a\s+)?(?:question|practice|problem))\b/i.test(userSpoken)) {
@@ -1734,6 +1738,13 @@ export class GeminiLiveClient {
              if (endsWithQuestion && spokenWordCount >= 4) {
                // Student prompt/check-in detected at end of turn: wait silently without nudging again.
                this.questionAskedAt = Date.now();
+             }
+             if (
+               /\b(?:(?:can|could|shall|should)\s+(?:we|i)\s+(?:now\s+)?(?:move|go|proceed|head|shift|switch)\s+(?:on\s+)?to\b|would\s+you\s+like\s+to\s+move|move\s+(?:on\s+)?to\s+(?:the\s+)?next\s*(?:concept|topic|page)|ready\s+(?:for|to\s+move)\b.*\bnext\b|ready\s+to\s+move\s+on|aage\s*(?:badh(?:e|en)|chal(?:e|en)))\b/i.test(
+                 trimmedTeacherSpeech
+               )
+             ) {
+               this.pedagogicalStateManager.markTutorOfferedAdvance(true);
              }
 
              // Only intervene after a genuine long lecture monologue with zero board/visual writes or no closing check-in
@@ -2144,10 +2155,20 @@ export class GeminiLiveClient {
     this.lastSentTextAt = now;
     const isInternalDirective = rawTrimmed.startsWith('[');
     if (!isInternalDirective) {
+      if (isStudentRedoRequest(rawTrimmed)) {
+        this.studentRedoUntil = Date.now() + 25000;
+      }
+      this.pedagogicalStateManager.handleUserCommand(rawTrimmed);
       this.awaitingStudentAnswer = false;
       this.awaitingStudentAck = false;
+      this.solvedProblemsInTurn = [];
       this.continuityNudgeCount = 0;
       this.recentTranscriptHistory = [...this.recentTranscriptHistory.slice(-5), { sender: "user", text: rawTrimmed }];
+    } else if (/^\[STUDENT REQUEST\s+[—-]\s+RE-DO/i.test(rawTrimmed)) {
+      this.studentRedoUntil = Date.now() + 25000;
+      this.awaitingStudentAnswer = false;
+      this.awaitingStudentAck = false;
+      this.solvedProblemsInTurn = [];
     } else if (/^\[(?:STUDENT QUESTION|STUDENT REQUEST|CONCEPT TRANSITION|TRANSITION TO NEXT)/i.test(rawTrimmed)) {
       this.awaitingStudentAck = false;
     } else if (

@@ -6,7 +6,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { useGeminiLive } from '@/hooks/useGeminiLive'
 import { ClassroomAvatar } from '@/components/classroom/ClassroomAvatar'
 import { MobileDraggablePip } from '@/components/classroom/MobileDraggablePip'
-import { LiveAvatarConfig, isWaitOrMoreTimeRequest, isBoardOrGraphAdjustmentRequest } from '@/services/geminiWebSocket'
+import { LiveAvatarConfig, isWaitOrMoreTimeRequest, isBoardOrGraphAdjustmentRequest, isStudentRedoRequest } from '@/services/geminiWebSocket'
 import { classifyStudentConductMessage } from '@/lib/focus/focusScoring'
 import type { TalkingHeadAvatarController } from '@/services/talkingHeadAvatarService'
 import dynamicImport from 'next/dynamic'
@@ -1637,11 +1637,13 @@ export default function ModuleClassroomPage() {
     return explicitPatterns.some((p) => p.test(clean))
   }
 
-  // Helper to detect when the tutor explicitly offered/asked to move to the next concept inside the active concept
+  // Helper to detect when the tutor explicitly offered/asked to move to the next concept/topic inside the active concept
   const TUTOR_ADVANCE_ASK_RE =
-    /\b(?:would\s+you\s+like\s+to\s+move|shall\s+we\s+(?:move|turn|proceed)|move\s+(?:on\s+)?to\s+(?:the\s+)?next\s*(?:concept|topic|page)|ready\s+(?:for|to\s+(?:move(?:\s+on)?(?:\s+to)?|start))\s+(?:the\s+)?(?:next\s*(?:concept|topic|page)?|(?:chapter\s+)?quiz)|ready\s+to\s+move\s+on|turn\s+(?:to\s+)?(?:the\s+)?next\s*page|go\s+to\s+(?:the\s+)?next\s*(?:concept|topic|page)|aage\s*(?:badh(?:e|en|oon)|chal(?:e|en))|agle\s*(?:concept|topic|page)\s*(?:pe|par)?\s*(?:chal(?:e|en)|badh(?:e|en)))\b/i
+    /\b(?:would\s+you\s+like\s+to\s+move|shall\s+we\s+(?:move|turn|proceed)|(?:can|could|should)\s+(?:we|i)\s+(?:now\s+)?(?:move|go|proceed|head|shift|switch)\s+(?:on\s+)?to\b|is\s+(?:the\s+|this\s+)?(?:concept|topic)\s+clear\b.*\b(?:move|go|proceed|next|quiz)\b|move\s+(?:on\s+)?to\s+(?:the\s+)?next\s*(?:concept|topic|page)|ready\s+(?:for|to\s+(?:move(?:\s+on)?(?:\s+to)?|start))\s+(?:the\s+)?(?:next\s*(?:concept|topic|page)?|(?:chapter\s+)?quiz)|ready\s+to\s+move\s+on|turn\s+(?:to\s+)?(?:the\s+)?next\s*page|go\s+to\s+(?:the\s+)?next\s*(?:concept|topic|page)|aage\s*(?:badh(?:e|en|oon)|chal(?:e|en))|agle\s*(?:concept|topic|page)\s*(?:pe|par)?\s*(?:chal(?:e|en)|badh(?:e|en)))\b/i
+  const tutorAdvanceOfferAtRef = useRef<number>(0)
 
   const didTutorJustAskToAdvance = (): boolean => {
+    if (tutorAdvanceOfferAtRef.current > 0) return true
     const conceptMsgs = transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)
     const lastTutorMsg = [...conceptMsgs].reverse().find((t) => t.sender !== 'user')?.text || ''
     if (!lastTutorMsg) return false
@@ -1691,7 +1693,7 @@ export default function ModuleClassroomPage() {
       'move to the next concept', 'advance', 'advance to next', 'advance to next concept',
       'continue', 'proceed', 'go to next', 'go to next concept',
       'haan', 'haanji', 'samajh gaya', 'samajh aa gaya', 'theek hai', 'bilkul', 'aage badho',
-      'done', 'concept done',
+      'done', 'concept done', 'go ahead', 'yes please', 'yes sure', 'haan chalo',
     ])
 
     if (exactAffirmations.has(clean)) return true
@@ -1712,6 +1714,7 @@ export default function ModuleClassroomPage() {
       /\b(?:samajh\s*gaya|samajh\s*aa\s*gaya|aage\s*chalo|aage\s*badho)\b/i,
       /^(?:yes|yeah|yep|yup|sure|ok|okay)(?:\s+(?:sir|teacher|ma'?am|sobi|tutor|please|now))?$/i,
       /^(?:yes|yeah|yep|yup|sure|ok|okay),?\s*(?:please\s*)?(?:move|continue|proceed|next|advance|understood|clear|i\s*understood|all\s*clear)/i,
+      /\b(?:yes|yeah|yep|yup|ok|okay|sure|haan|ha|ji|chalo|bilkul)\b.*\b(?:move|go|next|ahead|start|topic|concept|quiz)\b/i,
       /(?:understood|clear|got\s*it)[\s\w]*\b(?:move|next|advance|continue|proceed)\b/i,
     ]
 
@@ -1880,6 +1883,34 @@ export default function ModuleClassroomPage() {
   const handleStartClassRef = useRef<(() => void) | null>(null)
   const handleResumeClassRef = useRef<(() => Promise<void>) | null>(null)
 
+  const handleStudentRedoIfRequested = (cleanText: string, includeUserTextInSend = false): boolean => {
+    if (!isStudentRedoRequest(cleanText)) return false
+    hasConfirmedUnderstandingRef.current = false
+    studentHasActiveDoubtRef.current = true
+    isAwaitingStudentAnswerRef.current = false
+    setIsAwaitingStudentAnswer(false)
+    setAwaitingStudentAnswer(false)
+    isReviewingVerdictRef.current = false
+    setIsReviewingVerdict(false)
+    chalkboardRef.current?.setPendingQuestionLock?.(false)
+    chalkboardRef.current?.triggerStudentRedoScope?.(25000)
+
+    chalkboardRef.current?.drawNote?.(`Student requested: ${cleanText}`, 'amber')
+    const directive = `[STUDENT REQUEST — RE-DO ON CHALKBOARD]: The student explicitly asked: "${cleanText}".
+CRITICAL DIRECTIVE (HONOR THIS REQUEST IMMEDIATELY ON THE CHALKBOARD):
+1. Do NOT skip or say "it is already on the board" — execute what the student requested freshly on the current chalkboard page right now:
+   - Re-give / re-ask a question: call write_chalkboard(action="draw_question", content="...", color="amber") cleanly, read the question in 1–2 clear sentences, and IMMEDIATELY STOP speaking silently so the student can answer.
+   - Re-write notes, formula, steps, or re-define a term/law/definition: explain from zero in simple everyday words AND write it fresh via write_chalkboard(action="draw_note" | "draw_highlight_box" | "draw_step", ...) + highlight_text.
+   - Re-draw a diagram, flowchart, table, or graph: call render_svg_diagram / write_chalkboard(action="draw_flowchart" | "draw_table") / plot_mathematical_graph freshly and walk through every visual part aloud.
+2. Stay on the CURRENT concept page (never call concept_completed).`
+    if (includeUserTextInSend) {
+      sendTextMessage(directive, cleanText)
+    } else {
+      sendTextMessage(directive)
+    }
+    return true
+  }
+
   const handleStudentSubmitAnswer = async (answer: string) => {
     if (!answer?.trim()) return
     const cleanAnswer = answer.trim()
@@ -1966,7 +1997,10 @@ export default function ModuleClassroomPage() {
       return
     }
 
-    // 0. Active Doubt / Question / Repeat Intent Fast-Paths MUST run BEFORE confirmation checks!
+    // 0. Active Redo / Doubt / Question / Repeat Intent Fast-Paths MUST run BEFORE confirmation checks!
+    if (handleStudentRedoIfRequested(cleanAnswer, true)) {
+      return
+    }
     if (isRepeatIntent(cleanAnswer)) {
       hasConfirmedUnderstandingRef.current = false
       studentHasActiveDoubtRef.current = true
@@ -2296,7 +2330,10 @@ CRITICAL DIRECTIVE:
       return
     }
 
-    // 0. Active Doubt / Question / Repeat Intent Fast-Paths MUST run BEFORE confirmation checks!
+    // 0. Active Redo / Doubt / Question / Repeat Intent Fast-Paths MUST run BEFORE confirmation checks!
+    if (handleStudentRedoIfRequested(cleanAnswer, false)) {
+      return
+    }
     if (isRepeatIntent(cleanAnswer)) {
       hasConfirmedUnderstandingRef.current = false
       studentHasActiveDoubtRef.current = true
@@ -3649,6 +3686,10 @@ CRITICAL DIRECTIVE:
 
     const latest = transcripts[transcripts.length - 1]
     if (latest && latest.sender === 'teacher') {
+      if (TUTOR_ADVANCE_ASK_RE.test(latest.text || '')) {
+        tutorAdvanceOfferAtRef.current = Date.now()
+        pedagogicalStateManager?.markTutorOfferedAdvance?.(true)
+      }
       if (chalkboardRef.current) {
         // Pass transcript ID so GreenChalkboard executes each tag once as streaming chunks arrive
         chalkboardRef.current.handleAiDirective(latest.text, latest.id)
@@ -3836,9 +3877,16 @@ CRITICAL DIRECTIVE:
       }
 
       const userKey = `${transcriptId}:user_ack`
+      const confirmedAdvanceOffer =
+        !hasDoubtKeyword &&
+        !isRepeatIntent(userText) &&
+        !isDontUnderstandIntent(userText) &&
+        !isStudentQuestionOrDoubt(userText) &&
+        didTutorJustAskToAdvance() &&
+        isConfirmationOrNextIntent(userText)
 
       if (!executedSceneDirectivesRef.current.has(userKey)) {
-        if (isPureNextCommand) {
+        if (isPureNextCommand || confirmedAdvanceOffer) {
           executedSceneDirectivesRef.current.add(userKey)
           hasConfirmedUnderstandingRef.current = true
           studentHasActiveDoubtRef.current = false
@@ -3848,6 +3896,7 @@ CRITICAL DIRECTIVE:
           setIsReviewingVerdict(false)
           isAwaitingStudentAnswerRef.current = false
           setIsAwaitingStudentAnswer(false)
+          pedagogicalStateManager?.handleUserCommand?.('next concept', true)
           // advanceToNextConcept (inside handleConceptDone) dispatches the single concept transition prompt.
           handleConceptDoneRef.current?.('EXPLICIT_USER_ADVANCE')
         }
@@ -4659,6 +4708,7 @@ CRITICAL DIRECTIVE:
     setAwaitingStudentAnswer(false)
     hasConfirmedUnderstandingRef.current = false
     studentHasActiveDoubtRef.current = false
+    tutorAdvanceOfferAtRef.current = 0
     doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
     conceptEnteredAtMsgCountRef.current = transcriptsRef.current.length
 
@@ -4876,6 +4926,7 @@ ${nextDossier}`
     setAwaitingStudentAnswer(false)
     hasConfirmedUnderstandingRef.current = false
     studentHasActiveDoubtRef.current = false
+    tutorAdvanceOfferAtRef.current = 0
     doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
     conceptEnteredAtMsgCountRef.current = transcriptsRef.current.length
 
@@ -5013,136 +5064,13 @@ ${nextDossier}`
     const keyConcepts: string[] = parseKeyConcepts(activeModule?.key_concepts)
     if (keyConcepts.length === 0) return { status: 'skipped', reason: 'No key concepts loaded.' }
 
-    // Sequential progression: complete the current active concept
+    // Sequential progression: complete the current active concept and advance smoothly to next page/module
     const currentIdx = currentConceptIndexRef.current
     let matchedIdx = currentIdx
 
-    const conceptMsgs = transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)
-    const latestStudentMsg = [...conceptMsgs].reverse().find((t) => t.sender === 'user')?.text || ''
-    const hasRecentDoubtKeyword =
-      isRepeatIntent(latestStudentMsg) ||
-      isDontUnderstandIntent(latestStudentMsg) ||
-      /\b(?:doubt|douth|douts|dought|daoubt|confus|unclear|samajh\s*nahi)\b/i.test(latestStudentMsg)
-    const confirmedAdvanceSinceAsk = didStudentConfirmAdvanceAfterAsk()
-    const isExplicitUserCommand =
-      conceptName === 'EXPLICIT_USER_ADVANCE' ||
-      (!hasRecentDoubtKeyword &&
-        Boolean(latestStudentMsg) &&
-        (isExplicitNextConceptIntent(latestStudentMsg) || confirmedAdvanceSinceAsk))
-
-    if (!isExplicitUserCommand) {
-      // Guard 0: Never self-advance while an academic question is still unanswered (unless student confirmed)
-      if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current && !hasConfirmedUnderstandingRef.current) {
-        console.warn(`[Classroom Answer Gate] Blocked concept_completed for Concept ${currentIdx + 1}: waiting for student response to posted question.`)
-        return {
-          status: 'blocked_waiting_for_student',
-          reason: 'Wait silently for the student to answer the active question before completing this concept.',
-        }
-      }
-
-      // Guard 1: Active student doubt or repeat/re-explain request
-      if (studentHasActiveDoubtRef.current) {
-        if (hasConfirmedUnderstandingRef.current) {
-          studentHasActiveDoubtRef.current = false
-        } else {
-          console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Student has an active doubt or re-explanation request.`)
-          return {
-            status: 'blocked_active_doubt',
-            reason: `[PEDAGOGICAL DOUBT GUARD]: Student has an active doubt on Concept ${currentIdx + 1}. Address their doubt thoroughly with clarity and patience on the current chalkboard first before calling concept_completed.`,
-          }
-        }
-      }
-
-      // Guard 2: Inspect student transcripts AFTER the last cleared doubt / confirmation
-      const recentStudentTranscripts = transcriptsRef.current
-        .slice(doubtClearedAtMsgCountRef.current)
-        .filter((t) => t.sender === 'user')
-        .slice(-3)
-      const hasUnresolvedRecentDoubt = recentStudentTranscripts.some((t) =>
-        (isStudentQuestionOrDoubt(t.text) && !isExplicitNextConceptIntent(t.text)) ||
-        isRepeatIntent(t.text) ||
-        isDontUnderstandIntent(t.text)
-      )
-      if (hasUnresolvedRecentDoubt && !hasConfirmedUnderstandingRef.current && lastVerdictStatusRef.current !== 'correct') {
-        studentHasActiveDoubtRef.current = true
-        console.warn(`[Classroom Socratic Guard] Blocked concept_completed: recent student transcript contains doubt/question.`)
-        return {
-          status: 'blocked_active_doubt',
-          reason: `[PEDAGOGICAL DOUBT GUARD]: Recent student message on Concept ${currentIdx + 1} contains an unresolved question or doubt. Answer it on the current chalkboard first before advancing.`,
-        }
-      }
-
-      // Guard 3: Ensure linked textbook exercises/questions for this concept were actually asked/solved on board
-      const rawExercises = activeModule?.textbook_exercises
-      const textbookExercises: any[] = Array.isArray(rawExercises) ? rawExercises : []
-      const allExQuestions = textbookExercises.flatMap((ex: any) =>
-        (ex.questions || []).map((q: any) => ({ ...q, exercise_number: ex.exercise_number, exercise_title: ex.exercise_title }))
-      )
-      const conceptNameStr = keyConcepts[currentIdx] || ''
-      const conceptTokens = conceptNameStr
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .split(/\s+/)
-        .filter((w) => w.length >= 3 && !['the', 'and', 'for', 'with', 'into', 'from', 'using', 'concept'].includes(w))
-      const directMatchedEx = allExQuestions.filter((q: any) => {
-        const hay = `${q.question || ''} ${q.solution_method || ''} ${q.exercise_title || ''}`.toLowerCase()
-        return hay.includes(conceptNameStr.toLowerCase()) || conceptTokens.some((tok) => hay.includes(tok))
-      })
-      const perSlice = allExQuestions.length > 0 && keyConcepts.length > 0
-        ? Math.max(1, Math.ceil(allExQuestions.length / keyConcepts.length))
-        : 0
-      const linkedExercisesCount = directMatchedEx.length > 0
-        ? directMatchedEx.length
-        : allExQuestions.slice(currentIdx * perSlice, (currentIdx + 1) * perSlice).length
-      const solvedOrAskedCount = askedOrSolvedExercisesPerConceptRef.current.get(currentIdx) || 0
-
-      if (linkedExercisesCount > 0 && solvedOrAskedCount === 0 && !hasConfirmedUnderstandingRef.current) {
-        console.warn(`[Classroom Exercise Guard] Blocked concept_completed for Concept ${currentIdx + 1}: linked textbook exercises not yet posed/solved on board.`)
-        return {
-          status: 'blocked_missing_exercise',
-          reason: `[EXERCISE COMPLETENESS GUARD]: Concept ${currentIdx + 1} ("${conceptNameStr}") has linked textbook exercise problems not yet posed on the board. Pose one via draw_question and let the student attempt it first.`,
-        }
-      }
-
-      // Programmatic Socratic Stage 1-4 Gating:
-      // Verify that the chalkboard has actually posed a checkpoint question or evaluated student answer on this page
-      const currentBoard = chalkboardRef.current?.getCompactBoardContext?.(currentIdx) || ''
-      const hasCheckpointQuestion =
-        currentBoard.includes('Active Question on Board') ||
-        currentBoard.includes('Checkpoint Question') ||
-        currentBoard.includes('CHECKPOINT QUESTION') ||
-        currentBoard.includes('Question:') ||
-        currentBoard.includes('Stage 5') ||
-        currentBoard.includes('Stage 6') ||
-        currentBoard.includes('Verdict:') ||
-        currentBoard.includes('Student:') ||
-        lastVerdictStatusRef.current === 'correct' ||
-        hasConfirmedUnderstandingRef.current
-
-      if (!hasCheckpointQuestion && !hasConfirmedUnderstandingRef.current) {
-        const isCurrMath = (resolvedSubject || '').toLowerCase().includes('math')
-        console.warn(`[Classroom Socratic Guard] Blocked premature concept completion for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Has not reached Stage 5/6 checkpoint question.`)
-        return {
-          status: 'blocked_premature_stage',
-          reason: `[PEDAGOGICAL CADENCE GUARD]: Complete Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}") (${isCurrMath ? 'core theorem/method and worked example/exercise' : 'formal scientific law/mechanism and worked numerical'}) and pose ONE focused academic checkpoint problem via draw_question before advancing.`,
-        }
-      }
-
-      // Mandatory Confirmation-Before-Page-Change Guard:
-      // Even after completing 1 concept inside a module, NEVER change the page automatically —
-      // require the tutor to ask "Shall we move to the next concept?" AND wait for student confirmation after that ask.
-      if (!hasConfirmedUnderstandingRef.current || !confirmedAdvanceSinceAsk) {
-        console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Confirmation after advance prompt not received yet.`)
-        return {
-          status: 'blocked_needs_advance_confirmation',
-          reason: `[CONFIRMATION REQUIRED BEFORE CHANGING PAGE]: Do NOT flip the chalkboard page directly after finishing Concept ${currentIdx + 1}! First ask the student aloud ("Everything in Concept ${currentIdx + 1} is covered — is it completely clear, and shall we move to the next concept?") and WAIT silently for their confirmation reply before calling concept_completed.`,
-        }
-      }
-    }
-
-    // Debounce guard ONLY after passing all guards so blocked attempts never poison valid advancement
+    // Lightweight burst debounce so duplicate calls in the same turn don't skip two concepts at once
     const now = Date.now()
-    if (now - lastConceptDoneTimeRef.current < 3000) {
+    if (now - lastConceptDoneTimeRef.current < 1500) {
       return { status: 'deduplicated', reason: 'Concept transition already in progress.' }
     }
     lastConceptDoneTimeRef.current = now
@@ -7143,36 +7071,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             }
           }
           else if (action === 'start_quiz' || action === 'open_quiz') {
-            const keyConceptsList: string[] = parseKeyConcepts(activeModule?.key_concepts)
-            const curIdx = currentConceptIndexRef.current
-            const latestUserMsg = [...transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)].reverse().find((t) => t.sender === 'user')?.text || ''
-            const explicitQuizConfirm =
-              (hasConfirmedUnderstandingRef.current && didStudentConfirmAdvanceAfterAsk()) ||
-              /\b(?:start\s*quiz|open\s*quiz|ready\s*for\s*(?:the\s*)?quiz)\b/i.test(latestUserMsg)
-            if (curIdx < Math.max(0, keyConceptsList.length - 1)) {
-              return {
-                status: 'blocked_premature_stage',
-                reason: `You are still on Concept ${curIdx + 1} of ${keyConceptsList.length}. Complete and confirm every concept before concluding with the quiz.`,
-              }
-            }
-            if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
-              return {
-                status: 'blocked_waiting_for_student',
-                reason: 'Wait silently for the student to answer the current question before opening the quiz.',
-              }
-            }
-            if (studentHasActiveDoubtRef.current) {
-              return {
-                status: 'blocked_active_doubt',
-                reason: 'Resolve the student’s active doubt on the final concept first before opening the quiz.',
-              }
-            }
-            if (!explicitQuizConfirm) {
-              return {
-                status: 'blocked_unconfirmed',
-                reason: 'Ask the student aloud if this final concept is completely clear and if they are ready to start the quiz, and wait for their confirmation before calling conclude_and_open_quiz.',
-              }
-            }
             markModuleAsCompleted(typeof content === 'string' ? content : undefined)
             setIsCompletedBefore(true)
             setModuleCompletedSuccess(true)
@@ -7255,6 +7153,25 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         if (!/^[A-Da-d]$|[a-zA-Z0-9\u0900-\u097F]{2,}|\d/.test(cleanSpoken)) return
         if (isOpenBookIntent(cleanSpoken)) {
           handleStudentOpenBookIntent(cleanSpoken)
+        }
+        if (isStudentRedoRequest(cleanSpoken)) {
+          chalkboardRef.current?.setPendingQuestionLock?.(false)
+          chalkboardRef.current?.triggerStudentRedoScope?.(25000)
+          isAwaitingStudentAnswerRef.current = false
+          setIsAwaitingStudentAnswer(false)
+          setAwaitingStudentAnswer(false)
+          return
+        }
+        if (
+          tutorAdvanceOfferAtRef.current > 0 &&
+          !isStudentQuestionOrDoubt(cleanSpoken) &&
+          !isRepeatIntent(cleanSpoken) &&
+          !isDontUnderstandIntent(cleanSpoken) &&
+          isConfirmationOrNextIntent(cleanSpoken)
+        ) {
+          hasConfirmedUnderstandingRef.current = true
+          studentHasActiveDoubtRef.current = false
+          pedagogicalStateManager?.handleUserCommand?.('next concept', true)
         }
         if (
           (isNeedTimeIntent(cleanSpoken) || (isAwaitingStudentAnswerRef.current && isBoardOrGraphAdjustmentRequest(cleanSpoken))) &&

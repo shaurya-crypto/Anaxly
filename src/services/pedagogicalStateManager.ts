@@ -8,6 +8,7 @@ export type TeachingStage =
 
 export class PedagogicalStateManager {
   private currentStage: TeachingStage = 'REAL_LIFE_INTUITION';
+  private tutorOfferedAdvance: boolean = false;
   private stageOrder: TeachingStage[] = [
     'REAL_LIFE_INTUITION',
     'CONCEPT_FORMULATION',
@@ -32,11 +33,31 @@ export class PedagogicalStateManager {
     }
   }
 
-  // Advance stage based on explicit user command
-  public handleUserCommand(command: string): boolean {
-    if (/next concept|aage badho|next page|move to next concept|agla concept/i.test(command)) {
+  public markTutorOfferedAdvance(offered = true): void {
+    this.tutorOfferedAdvance = Boolean(offered);
+  }
+
+  // Advance stage based on explicit user command (or confirmation right after tutor offered to advance)
+  public handleUserCommand(command: string, tutorOffered?: boolean): boolean {
+    const clean = String(command || '').trim();
+    if (!clean) return false;
+    const isDoubt = /\?|\b(?:doubt|douth|douts|repeat|explain\s+again|don'?t\s+understand|not\s+clear|samajh\s*nahi)\b/i.test(clean);
+    if (isDoubt) {
+      this.tutorOfferedAdvance = false;
+      return false;
+    }
+    if (/next concept|next topic|aage badho|next page|move to next concept|move to next topic|agla concept/i.test(clean)) {
       // Force allow advancement on explicit user command
       this.currentStage = 'BOARD_EXAM_NUMERICAL';
+      this.tutorOfferedAdvance = false;
+      return true;
+    }
+    if (
+      (this.tutorOfferedAdvance || tutorOffered) &&
+      /\b(?:yes|yeah|yep|yup|sure|ok|okay|alright|haan|ha|ji|bilkul|theek\s*hai|clear|all\s*clear|understood|got\s*it|ready|go\s*ahead|chalo|move|next|proceed|continue)\b/i.test(clean)
+    ) {
+      this.currentStage = 'BOARD_EXAM_NUMERICAL';
+      this.tutorOfferedAdvance = false;
       return true;
     }
     return false;
@@ -57,17 +78,11 @@ export class PedagogicalStateManager {
 
     const contentStr = typeof effectiveContent === 'string' ? effectiveContent : JSON.stringify(effectiveContent || '');
 
-    // 1. Concept advancement gating
+    // 1. Concept advancement: allow AI to advance concepts naturally without hard runtime caps
     if (['concept_completed', 'concept_done', 'next_concept', 'advance_concept'].includes(act)) {
-      const currentIndex = this.stageOrder.indexOf(this.currentStage);
-      // Allow advancement if we reached Stage 5 (CHECK_UNDERSTANDING) or Stage 6 (BOARD_EXAM_NUMERICAL)
-      if (currentIndex >= 4) {
-        console.log(`[PedagogicalStateManager] Concept completion permitted at stage: ${this.currentStage}`);
-        return true;
-      }
-      
-      console.log(`[PedagogicalStateManager] Blocked premature advancement from stage: ${this.currentStage}`);
-      return false;
+      console.log(`[PedagogicalStateManager] Concept completion permitted from stage: ${this.currentStage}`);
+      this.tutorOfferedAdvance = false;
+      return true;
     }
 
     // 2. Dynamic stage progression allowing flexible concept-adaptive teaching orders
@@ -141,6 +156,7 @@ export class PedagogicalStateManager {
 
   public resetStages(): void {
     this.currentStage = 'REAL_LIFE_INTUITION';
+    this.tutorOfferedAdvance = false;
     console.log(`[PedagogicalStateManager] Reset to stage: ${this.currentStage}`);
   }
 }

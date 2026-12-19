@@ -154,6 +154,7 @@ export interface GreenChalkboardRef {
   getBoardSummary: () => { notesText: string; roughText: string; fullSummary: string }
   getCompactBoardContext?: (pageIndex?: number) => string
   setPendingQuestionLock?: (locked: boolean, questionText?: string) => void
+  triggerStudentRedoScope?: (durationMs?: number) => void
   handleAiDirective: (directive: string, transcriptId?: string) => void
   getActiveQuestion?: () => { text: string; y: number; height: number; pageIndex: number } | null
   getNextY?: () => number
@@ -586,9 +587,15 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const inFlightImageKeysRef = useRef<Set<string>>(new Set())
     const activeProblemKeyRef = useRef<string>('prob_0_0')
     const problemScopeCounterRef = useRef<number>(0)
+    const studentRedoUntilRef = useRef<number>(0)
+    const isStudentRedoActive = () => Date.now() <= studentRedoUntilRef.current
     const advanceProblemScope = () => {
       problemScopeCounterRef.current += 1
       activeProblemKeyRef.current = `prob_${currentPageIndexRef.current}_${problemScopeCounterRef.current}`
+    }
+    const triggerStudentRedoScope = (durationMs = 25000) => {
+      studentRedoUntilRef.current = Date.now() + durationMs
+      advanceProblemScope()
     }
     const isProblemStartText = (raw: string): boolean =>
       /^(?:•\s*)?(?:Practice\s+Problem|Model\s+Problem|Sample\s+Problem|Worked\s+Example|Exercise\s+\d|Problem\s*[:\.\-]|Example\s+\d|Q\.\s*\d|Given\s*[:\.\-]|To\s+(?:Find|Prove|Evaluate|Show)\s*[:\.\-])/i.test(
@@ -1023,15 +1030,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     ): boolean => {
       if (!content || !content.trim()) return false
       const cleanNorm = normalizeDedupeText(content)
+      const redoActive = isStudentRedoActive()
 
-      if (cleanNorm.length >= 8 && isAlreadyOnBoard(content, scopeKey)) {
+      if (!redoActive && cleanNorm.length >= 8 && isAlreadyOnBoard(content, scopeKey)) {
         return true
       }
 
-      const key = `${scopeKey}:${action}:${cleanNorm.slice(0, 100)}`
+      const key = `${redoActive ? 'redo' : scopeKey}:${action}:${cleanNorm.slice(0, 100)}`
       const now = Date.now()
       const prev = lastExecutedActionTimeRef.current.get(key)
-      if (prev && now - prev < windowMs) {
+      const effectiveWindowMs = redoActive ? Math.min(windowMs, 1500) : windowMs
+      if (prev && now - prev < effectiveWindowMs) {
         return true
       }
       lastExecutedActionTimeRef.current.set(key, now)
@@ -2092,7 +2101,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       const clean = cleanChalkboardTypography(text.trim())
       if (checkIsRedundant(clean)) return { status: 'skipped_redundant' }
       const lowerKey = clean.toLowerCase()
-      if (executedTextHistoryRef.current.has(lowerKey)) return { status: 'skipped_duplicate' }
+      if (!isStudentRedoActive() && executedTextHistoryRef.current.has(lowerKey)) return { status: 'skipped_duplicate' }
 
       const y = customY !== undefined ? customY : getDynamicNextY(15)
       const availW = getAvailableContentWidthPx(y, false, x)
@@ -5560,11 +5569,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       const cleanTitle = (title || '').trim() || 'Visualizing Illustration'
       const normTitle = normDiagramKey(cleanTitle)
 
-      // Robust check for both skeleton and final diagram elements
+      // Robust check for active skeleton (and final diagram elements unless student explicitly requested a redraw)
       const current = getCurrentElements()
+      const redoActive = isStudentRedoActive()
       const alreadyHasDiagram = current.some(
         (el: any) =>
-          (el.customData?.isDiagramSkeleton || el.customData?.isSvgDiagram || el.customData?.isSvgCard) &&
+          (el.customData?.isDiagramSkeleton || (!redoActive && (el.customData?.isSvgDiagram || el.customData?.isSvgCard))) &&
           areDiagramTitlesCompatible(el.customData?.normTitle || '', normTitle)
       )
       if (alreadyHasDiagram) return
@@ -6021,11 +6031,13 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
       if (shouldSkipDuplicate('draw_image', `${normTitle}:${urlSig}`)) return
 
+      const redoActive = isStudentRedoActive()
+      const effectiveAllowAdditional = allowAdditional || redoActive
       const currentElsBefore = getCurrentElements()
       const alreadyHasPageImage = currentElsBefore.some(
         (el: any) => Boolean(el && !el.isDeleted && el.type === 'image' && el.customData?.isImageCard)
       )
-      if (alreadyHasPageImage && !allowAdditional) {
+      if (alreadyHasPageImage && !effectiveAllowAdditional) {
         return
       }
       const alreadyHasSameImageOnPage = currentElsBefore.some((el: any) => {
@@ -6037,10 +6049,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         if (normTitle.length >= 4 && existingTitle === normTitle) return true
         return false
       })
-      if (alreadyHasSameImageOnPage) return
+      if (alreadyHasSameImageOnPage && !redoActive) return
 
-      const inflightKey = allowAdditional
-        ? `${currentPageIndexRef.current}:${normTitle || urlSig}`
+      const inflightKey = effectiveAllowAdditional
+        ? `${currentPageIndexRef.current}:${normTitle || urlSig}:${redoActive ? 'redo' : 'std'}`
         : `single_img_page:${currentPageIndexRef.current}`
       if (inFlightImageKeysRef.current.has(inflightKey)) return
       inFlightImageKeysRef.current.add(inflightKey)
@@ -7191,6 +7203,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           }
         }
       },
+      triggerStudentRedoScope,
       getNextY: () => nextYRef.current,
       getCurrentPageIndex: () => currentPageIndexRef.current,
       restoreBoardState,
