@@ -1666,8 +1666,8 @@ function ChapterFlowchartStudio({
   loading: boolean
 }) {
   const nodes: Array<{ id: string; label: string; detail?: string; role?: string; row?: number; col?: number }> =
-    data?.nodes || []
-  const edges: Array<{ from: string; to: string; label?: string }> = data?.edges || []
+    useMemo(() => data?.nodes || [], [data?.nodes])
+  const edges: Array<{ from: string; to: string; label?: string }> = useMemo(() => data?.edges || [], [data?.edges])
   const [animStep, setAnimStep] = useState<number | null>(null)
   const [animTotalSteps, setAnimTotalSteps] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -2564,7 +2564,7 @@ function QuickPracticeSprintStudio({
     marks?: number
     timeLimitSec: number
     markingKey: string[]
-  }> = data?.cards || []
+  }> = useMemo(() => data?.cards || [], [data?.cards])
   const [started, setStarted] = useState(false)
   const [idx, setIdx] = useState(0)
   const [revealed, setRevealed] = useState(false)
@@ -2590,9 +2590,12 @@ function QuickPracticeSprintStudio({
     setSelectedOptions({})
     setShowCorrections(false)
     setStreak(0)
-    startCard(0)
+    setIdx(0)
+    setRevealed(false)
+    setTimedOut(false)
+    setTimeLeft(cards[0]?.timeLimitSec || 45)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data?.chapterTitle, cards])
+  }, [data?.chapterTitle, artifactId, cards.length])
 
   useEffect(() => {
     if (!started || !current || revealed) return
