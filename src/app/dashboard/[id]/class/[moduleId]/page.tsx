@@ -5064,13 +5064,138 @@ ${nextDossier}`
     const keyConcepts: string[] = parseKeyConcepts(activeModule?.key_concepts)
     if (keyConcepts.length === 0) return { status: 'skipped', reason: 'No key concepts loaded.' }
 
-    // Sequential progression: complete the current active concept and advance smoothly to next page/module
+    // Sequential progression: complete the current active concept
     const currentIdx = currentConceptIndexRef.current
     let matchedIdx = currentIdx
 
-    // Lightweight burst debounce so duplicate calls in the same turn don't skip two concepts at once
+    const conceptMsgs = transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)
+    const latestStudentMsg = [...conceptMsgs].reverse().find((t) => t.sender === 'user')?.text || ''
+    const hasRecentDoubtKeyword =
+      isRepeatIntent(latestStudentMsg) ||
+      isDontUnderstandIntent(latestStudentMsg) ||
+      /\b(?:doubt|douth|douts|dought|daoubt|confus|unclear|samajh\s*nahi)\b/i.test(latestStudentMsg)
+    const confirmedAdvanceSinceAsk =
+      didStudentConfirmAdvanceAfterAsk() ||
+      (tutorAdvanceOfferAtRef.current > 0 && hasConfirmedUnderstandingRef.current && !hasRecentDoubtKeyword)
+    const isExplicitUserCommand =
+      conceptName === 'EXPLICIT_USER_ADVANCE' ||
+      (!hasRecentDoubtKeyword &&
+        Boolean(latestStudentMsg) &&
+        (isExplicitNextConceptIntent(latestStudentMsg) || confirmedAdvanceSinceAsk))
+
+    if (!isExplicitUserCommand) {
+      // Guard 0: Never self-advance while an academic question is still unanswered (unless student confirmed)
+      if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current && !hasConfirmedUnderstandingRef.current) {
+        console.warn(`[Classroom Answer Gate] Blocked concept_completed for Concept ${currentIdx + 1}: waiting for student response to posted question.`)
+        return {
+          status: 'blocked_waiting_for_student',
+          reason: 'Wait silently for the student to answer the active question before completing this concept.',
+        }
+      }
+
+      // Guard 1: Active student doubt or repeat/re-explain request
+      if (studentHasActiveDoubtRef.current) {
+        if (hasConfirmedUnderstandingRef.current) {
+          studentHasActiveDoubtRef.current = false
+        } else {
+          console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Student has an active doubt or re-explanation request.`)
+          return {
+            status: 'blocked_active_doubt',
+            reason: `[PEDAGOGICAL DOUBT GUARD]: Student has an active doubt on Concept ${currentIdx + 1}. Address their doubt thoroughly with clarity and patience on the current chalkboard first before calling concept_completed.`,
+          }
+        }
+      }
+
+      // Guard 2: Inspect student transcripts AFTER the last cleared doubt / confirmation
+      const recentStudentTranscripts = transcriptsRef.current
+        .slice(doubtClearedAtMsgCountRef.current)
+        .filter((t) => t.sender === 'user')
+        .slice(-3)
+      const hasUnresolvedRecentDoubt = recentStudentTranscripts.some((t) =>
+        (isStudentQuestionOrDoubt(t.text) && !isExplicitNextConceptIntent(t.text)) ||
+        isRepeatIntent(t.text) ||
+        isDontUnderstandIntent(t.text)
+      )
+      if (hasUnresolvedRecentDoubt && !hasConfirmedUnderstandingRef.current && lastVerdictStatusRef.current !== 'correct') {
+        studentHasActiveDoubtRef.current = true
+        console.warn(`[Classroom Socratic Guard] Blocked concept_completed: recent student transcript contains doubt/question.`)
+        return {
+          status: 'blocked_active_doubt',
+          reason: `[PEDAGOGICAL DOUBT GUARD]: Recent student message on Concept ${currentIdx + 1} contains an unresolved question or doubt. Answer it on the current chalkboard first before advancing.`,
+        }
+      }
+
+      // Guard 3: Ensure linked textbook exercises/questions for this concept were actually asked/solved on board
+      const rawExercises = activeModule?.textbook_exercises
+      const textbookExercises: any[] = Array.isArray(rawExercises) ? rawExercises : []
+      const allExQuestions = textbookExercises.flatMap((ex: any) =>
+        (ex.questions || []).map((q: any) => ({ ...q, exercise_number: ex.exercise_number, exercise_title: ex.exercise_title }))
+      )
+      const conceptNameStr = keyConcepts[currentIdx] || ''
+      const conceptTokens = conceptNameStr
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !['the', 'and', 'for', 'with', 'into', 'from', 'using', 'concept'].includes(w))
+      const directMatchedEx = allExQuestions.filter((q: any) => {
+        const hay = `${q.question || ''} ${q.solution_method || ''} ${q.exercise_title || ''}`.toLowerCase()
+        return hay.includes(conceptNameStr.toLowerCase()) || conceptTokens.some((tok) => hay.includes(tok))
+      })
+      const perSlice = allExQuestions.length > 0 && keyConcepts.length > 0
+        ? Math.max(1, Math.ceil(allExQuestions.length / keyConcepts.length))
+        : 0
+      const linkedExercisesCount = directMatchedEx.length > 0
+        ? directMatchedEx.length
+        : allExQuestions.slice(currentIdx * perSlice, (currentIdx + 1) * perSlice).length
+      const solvedOrAskedCount = askedOrSolvedExercisesPerConceptRef.current.get(currentIdx) || 0
+
+      if (linkedExercisesCount > 0 && solvedOrAskedCount === 0 && !hasConfirmedUnderstandingRef.current) {
+        console.warn(`[Classroom Exercise Guard] Blocked concept_completed for Concept ${currentIdx + 1}: linked textbook exercises not yet posed/solved on board.`)
+        return {
+          status: 'blocked_missing_exercise',
+          reason: `[EXERCISE COMPLETENESS GUARD]: Concept ${currentIdx + 1} ("${conceptNameStr}") has linked textbook exercise problems not yet posed on the board. Pose one via draw_question and let the student attempt it first.`,
+        }
+      }
+
+      // Programmatic Socratic Stage 1-4 Gating:
+      // Verify that the chalkboard has actually posed a checkpoint question or evaluated student answer on this page
+      const currentBoard = chalkboardRef.current?.getCompactBoardContext?.(currentIdx) || ''
+      const hasCheckpointQuestion =
+        currentBoard.includes('Active Question on Board') ||
+        currentBoard.includes('Checkpoint Question') ||
+        currentBoard.includes('CHECKPOINT QUESTION') ||
+        currentBoard.includes('Question:') ||
+        currentBoard.includes('Stage 5') ||
+        currentBoard.includes('Stage 6') ||
+        currentBoard.includes('Verdict:') ||
+        currentBoard.includes('Student:') ||
+        lastVerdictStatusRef.current === 'correct' ||
+        hasConfirmedUnderstandingRef.current
+
+      if (!hasCheckpointQuestion && !hasConfirmedUnderstandingRef.current) {
+        const isCurrMath = (resolvedSubject || '').toLowerCase().includes('math')
+        console.warn(`[Classroom Socratic Guard] Blocked premature concept completion for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Has not reached Stage 5/6 checkpoint question.`)
+        return {
+          status: 'blocked_premature_stage',
+          reason: `[PEDAGOGICAL CADENCE GUARD]: Complete Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}") (${isCurrMath ? 'core theorem/method and worked example/exercise' : 'formal scientific law/mechanism and worked numerical'}) and pose ONE focused academic checkpoint problem via draw_question before advancing.`,
+        }
+      }
+
+      // Mandatory Confirmation-Before-Page-Change Guard:
+      // Even after completing 1 concept inside a module, NEVER change the page automatically —
+      // require the tutor to ask "Shall we move to the next concept?" AND wait for student confirmation after that ask.
+      if (!hasConfirmedUnderstandingRef.current || !confirmedAdvanceSinceAsk) {
+        console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Confirmation after advance prompt not received yet.`)
+        return {
+          status: 'blocked_needs_advance_confirmation',
+          reason: `[CONFIRMATION REQUIRED BEFORE CHANGING PAGE]: Do NOT flip the chalkboard page directly after finishing Concept ${currentIdx + 1}! First ask the student aloud ("Everything in Concept ${currentIdx + 1} is covered — is it completely clear, and shall we move to the next concept?") and WAIT silently for their confirmation reply before calling concept_completed.`,
+        }
+      }
+    }
+
+    // Debounce guard ONLY after passing all guards so blocked attempts never poison valid advancement
     const now = Date.now()
-    if (now - lastConceptDoneTimeRef.current < 1500) {
+    if (now - lastConceptDoneTimeRef.current < 3000) {
       return { status: 'deduplicated', reason: 'Concept transition already in progress.' }
     }
     lastConceptDoneTimeRef.current = now
@@ -7071,6 +7196,36 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             }
           }
           else if (action === 'start_quiz' || action === 'open_quiz') {
+            const keyConceptsList: string[] = parseKeyConcepts(activeModule?.key_concepts)
+            const curIdx = currentConceptIndexRef.current
+            const latestUserMsg = [...transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)].reverse().find((t) => t.sender === 'user')?.text || ''
+            const explicitQuizConfirm =
+              (hasConfirmedUnderstandingRef.current && didStudentConfirmAdvanceAfterAsk()) ||
+              /\b(?:start\s*quiz|open\s*quiz|ready\s*for\s*(?:the\s*)?quiz)\b/i.test(latestUserMsg)
+            if (curIdx < Math.max(0, keyConceptsList.length - 1)) {
+              return {
+                status: 'blocked_premature_stage',
+                reason: `You are still on Concept ${curIdx + 1} of ${keyConceptsList.length}. Complete and confirm every concept before concluding with the quiz.`,
+              }
+            }
+            if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
+              return {
+                status: 'blocked_waiting_for_student',
+                reason: 'Wait silently for the student to answer the current question before opening the quiz.',
+              }
+            }
+            if (studentHasActiveDoubtRef.current) {
+              return {
+                status: 'blocked_active_doubt',
+                reason: 'Resolve the student’s active doubt on the final concept first before opening the quiz.',
+              }
+            }
+            if (!explicitQuizConfirm) {
+              return {
+                status: 'blocked_unconfirmed',
+                reason: 'Ask the student aloud if this final concept is completely clear and if they are ready to start the quiz, and wait for their confirmation before calling conclude_and_open_quiz.',
+              }
+            }
             markModuleAsCompleted(typeof content === 'string' ? content : undefined)
             setIsCompletedBefore(true)
             setModuleCompletedSuccess(true)

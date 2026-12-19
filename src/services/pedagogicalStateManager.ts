@@ -78,11 +78,17 @@ export class PedagogicalStateManager {
 
     const contentStr = typeof effectiveContent === 'string' ? effectiveContent : JSON.stringify(effectiveContent || '');
 
-    // 1. Concept advancement: allow AI to advance concepts naturally without hard runtime caps
+    // 1. Concept advancement gating
     if (['concept_completed', 'concept_done', 'next_concept', 'advance_concept'].includes(act)) {
-      console.log(`[PedagogicalStateManager] Concept completion permitted from stage: ${this.currentStage}`);
-      this.tutorOfferedAdvance = false;
-      return true;
+      const currentIndex = this.stageOrder.indexOf(this.currentStage);
+      // Allow advancement if we reached Stage 5 (CHECK_UNDERSTANDING) or Stage 6 (BOARD_EXAM_NUMERICAL)
+      if (currentIndex >= 4 || this.tutorOfferedAdvance) {
+        console.log(`[PedagogicalStateManager] Concept completion permitted at stage: ${this.currentStage}`);
+        return true;
+      }
+      
+      console.log(`[PedagogicalStateManager] Blocked premature advancement from stage: ${this.currentStage}`);
+      return false;
     }
 
     // 2. Dynamic stage progression allowing flexible concept-adaptive teaching orders

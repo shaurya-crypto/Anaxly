@@ -639,6 +639,37 @@ export class GeminiLiveClient {
           reason: "STOP! Wait for the student to answer the current question before posting another question.",
         };
       }
+      if (!isRedoActive && this.enforceTeachBeforeQuestion && !this.studentRequestedPractice) {
+        const hasVisual = this.conceptVisualToolsUsed.length > 0;
+        const hasRuleOrFormula = this.conceptRuleOrLawWritten;
+        const isQuantitativeQuestion =
+          /\d/.test(rawContentText) ||
+          /\b(?:calculate|find\s+(?:the\s+)?(?:distance|midpoint|slope|area|volume|perimeter|value|roots?|zeroes?|speed|velocity|acceleration|force|work|power|energy|current|voltage|resistance|focal|image|height|ratio|probability|mean|median|mode|angle|sum|term)|solve|evaluate|compute|determine|derive|prove|simplify|factori[sz]e|graph|plot)\b/i.test(
+            rawContentText
+          );
+        const hasWorkedExample = this.conceptWorkedExampleCount >= 1 || this.conceptStepWriteCount >= 2;
+        const needsWorkedExampleHere = isQuantitativeQuestion && !hasWorkedExample;
+        if (!hasVisual || !hasRuleOrFormula || needsWorkedExampleHere) {
+          const missingParts: string[] = [];
+          if (!hasRuleOrFormula) {
+            missingParts.push("explain the core idea/formula/rule simply on the board (`draw_highlight_box`, `draw_note`, or `draw_step`)");
+          }
+          if (!hasVisual) {
+            missingParts.push("show and walk through a live visual (`plot_mathematical_graph`, Mermaid `draw_flowchart`, `draw_table`, or `render_svg_diagram`)");
+          }
+          if (needsWorkedExampleHere) {
+            missingParts.push("solve Worked Example #1 completely (`draw_numerical` or step-by-step `draw_step`s)");
+          }
+          console.warn(`[GeminiLive] Pedagogical Teach-First Gate blocked premature ${effectiveAction} (missing: ${missingParts.join('; ')})`);
+          return {
+            result: "blocked",
+            status: "blocked_teach_before_question",
+            reason:
+              `STOP! Do NOT ask this practice question yet because the foundation has not been taught on the board. Missing: ${missingParts.join(' AND ')}. ` +
+              "Follow the 5-Layer Ladder naturally (Hook -> Prerequisite -> Core Idea/Formula -> Visual Proof -> Worked Example #1 for numericals), check understanding, and THEN pose draw_question.",
+          };
+        }
+      }
       // Prevent posing the exact question that was already solved in draw_numerical earlier in this turn
       if (!isRedoActive && this.solvedProblemsInTurn.length > 0 && rawContentText.trim()) {
         const genericQuestionStopWords = new Set([
@@ -686,13 +717,14 @@ export class GeminiLiveClient {
           'draw_flowchart', 'flowchart',
           'draw_answer_verdict', 'answer_verdict', 'verdict',
           'draw_numerical', 'numerical', 'worked_example', 'solve',
+          'concept_completed', 'concept_done', 'next_concept', 'advance_concept', 'conclude_and_open_quiz',
         ].includes(effectiveAction);
       if (isPrematureSelfSolve) {
         console.warn(`[GeminiLive] Answer Gate blocked premature ${effectiveAction} while awaiting student response (muted=${this.isStudentMicMuted}).`);
         return {
           result: "blocked",
           status: "blocked_waiting_for_student",
-          reason: "Wait for the student to attempt the active problem on the board before solving.",
+          reason: "Wait for the student to attempt the active problem on the board before solving or advancing.",
         };
       }
     }
